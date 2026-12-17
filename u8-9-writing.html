@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.9 The worst bank robber ever · Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7f5;--card:#fff;--ink:#22213a;--muted:#7a6670;--brand:#b4232f;--brand2:#1f3b57;--sun:#fbbf24;--line:#f3dcd8;--soft:#fdeceb;--chipb:#efb9b5;--trk:#f1dcd9;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--emoji:"📰"}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px 0;position:relative;overflow:hidden}
+.hero:after{content:var(--emoji);position:absolute;right:14px;top:-6px;font-size:120px;line-height:1;opacity:.22}
+.hero small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;margin:6px 0 6px;position:relative}
+.hero p{margin:0;opacity:.95;position:relative}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
+.prog{display:flex;gap:10px;align-items:center}
+.track{flex:1;height:12px;background:var(--trk);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.bar span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:border-color .3s;position:relative}
+.card.done{border-color:#9fe0b8}
+.head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;display:grid;place-items:center}
+.card.done .num{background:var(--ok)}
+.head h2{font-size:18px;margin:4px 0 0;line-height:1.35}
+.tip{font-size:14px;color:var(--muted);margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:12px;background:var(--soft);border-radius:14px}
+.chips.sticky{position:sticky;top:44px;z-index:4;box-shadow:0 6px 14px -10px rgba(40,20,90,.35)}
+.chip{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--chipb);color:var(--brand);border-radius:99px;padding:5px 13px;cursor:pointer}
+.chip.used{opacity:.3;cursor:default}
+ol.items{margin:0;padding-left:22px}
+ol.items li{margin:0 0 14px;padding-left:4px}
+.slot{display:inline-block;min-width:130px;border-bottom:2px dashed var(--brand);color:var(--brand);font-weight:800;text-align:center;padding:0 6px;cursor:pointer;border-radius:6px 6px 0 0}
+.slot.active{background:#fff6dc;border-bottom-color:var(--sun)}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{color:var(--bad)!important;border-color:var(--bad)!important;background:var(--badbg)!important}
+input.gap{font:inherit;font-weight:800;width:150px;max-width:100%;border:none;border-bottom:2px dashed var(--brand);color:var(--brand);background:transparent;padding:0 4px;outline:none;border-radius:6px 6px 0 0}
+input.gap.wide{width:100%;display:block;margin-top:4px}
+input.gap:focus{background:#fff6dc;border-bottom-color:var(--sun)}
+input.gap::placeholder{color:#b9b3c9;font-weight:600}
+.key{display:none;font-size:14px;color:var(--ok);font-weight:700;margin-top:2px}
+.key.on{display:block}
+textarea{font:inherit;width:100%;min-height:76px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;margin-top:6px;background:#fff;color:var(--ink)}
+textarea:focus,.name:focus{outline:none;border-color:var(--brand)}
+.name{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:#fff}
+.btn{font:inherit;font-weight:800;font-size:17px;background:var(--sun);color:#22213a;border:none;border-radius:14px;padding:11px 22px;cursor:pointer;margin-top:6px}
+.btn.big{background:var(--brand);color:#fff;width:100%;padding:15px;font-size:19px}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{font-weight:800;margin-top:10px}
+.fb.good{color:var(--ok)}.fb.warn{color:#c2410c}
+.final{text-align:center}
+.final h2{font-family:'Baloo 2',sans-serif;font-size:26px;margin:0 0 4px}
+.checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e8e3f3;color:var(--muted);font-weight:800;display:grid;place-items:center}
+.checklist i.y{background:var(--ok);color:#fff}
+.player{background:linear-gradient(135deg,#1f2a44,#2b3d66);color:#fff;border-radius:16px;padding:14px 14px 10px;margin:0 0 14px}
+.player b{font-family:'Baloo 2',sans-serif;font-size:18px}
+.player iframe{width:100%;height:110px;border:0;border-radius:12px;margin-top:8px;background:#fff}
+.player a{color:#9fd9ff;font-size:14px}
+.sortrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sortrow .txt{flex:1 1 260px;font-weight:600}
+.sortrow .btns{display:flex;flex-wrap:wrap;gap:6px}
+.pick{font:inherit;font-weight:800;font-size:14px;padding:6px 11px;border:2px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;color:var(--ink)}
+.pick.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.strategy{background:#fff6dc;border-radius:14px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.strategy ul{margin:6px 0 0;padding-left:20px}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--brand2)}
+.counter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800;color:var(--muted);margin-top:6px}
+.counter .good{color:var(--ok)}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.found span{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#eef1f6;color:#9aa3b2}
+.found span.on{background:var(--okbg);color:var(--ok)}
+.locked>*:not(.lockmsg){filter:blur(3px);pointer-events:none;user-select:none;opacity:.5}
+.lockmsg{display:none}
+.locked .lockmsg{display:grid;place-items:center;position:absolute;inset:0;z-index:3;font-weight:800;color:var(--ink);text-align:center;padding:20px}
+.locked .lockmsg span{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.para{line-height:2.2;margin:0 0 10px}
+.dlg{background:var(--soft);border-radius:16px;padding:12px;line-height:2.1}
+.dlg p{margin:4px 0}
+.dlg b.sp{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:26px;font-size:13px;margin-right:6px}
+.dlg b.sp.b{background:var(--brand2)}
+.orig{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.formrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.formrow .t{flex:1 1 240px;font-weight:600}
+.formrow select,.formrow input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:#fff;color:var(--ink)}
+.formrow input[type=text]{flex:1 1 160px}
+.checks label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-weight:600}
+.checks input{width:20px;height:20px;margin-top:3px;flex:none}
+.hint{font-size:14px;color:var(--muted)}
+
+
+.rule{background:var(--soft);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.rule b.h{display:block;font-family:'Baloo 2',sans-serif;font-size:18px;color:#c2410c}
+.rule .line{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-weight:800;font-size:13px;color:var(--brand2)}
+.rule .line i{flex:1;height:4px;background:var(--brand2);border-radius:4px}
+.rule .line span.f{color:#c2410c}
+.forms{display:flex;flex-wrap:wrap;gap:6px}
+.forms span{background:var(--brand2);color:#fff;border-radius:10px;padding:3px 10px;font-weight:800;font-size:14px}
+.mess{background:#f1f2f6;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;color:var(--muted)}
+.tl{display:grid;gap:12px}
+.tlrow{display:flex;gap:12px}
+.tlrow .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand2);color:#fff;font-weight:800;display:grid;place-items:center}
+.tlbody{flex:1}
+
+
+.tapline{padding:10px 0;border-bottom:1px solid var(--line);line-height:2.1;font-weight:600}
+.tw{font:inherit;border:none;background:transparent;color:var(--ink);padding:1px 4px;border-radius:8px;cursor:pointer;border-bottom:3px solid transparent}
+.tw.on{background:var(--soft);border-bottom-color:var(--brand);color:var(--brand);font-weight:800}
+.post{background:var(--soft);border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.post b{color:var(--brand)}
+.art{background:#fffdf7;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.art h3{font-family:'Baloo 2',sans-serif;font-size:25px;line-height:1.1;margin:0 0 4px;color:var(--brand2)}
+.art .slot{min-width:min(260px,100%)}
+.poster{background:var(--brand2);color:#fff;border-radius:16px;padding:12px 16px;margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-size:23px;line-height:1.1}
+.lab{display:block;font-weight:800;margin-top:12px}
+.chip{max-width:100%;text-align:left}.formrow select{max-width:100%}
+.sub{font-weight:800;color:var(--brand2);margin:14px 0 4px}
+</style>
+<script src="assets/hw-report.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <small>Unit 8 · 8.9 Writing</small>
+  <h1>The worst bank robber ever</h1>
+  <p>Use direct quotations in a magazine article</p>
+</header>
+
+<div class="bar"><div class="prog"><div class="track"><div class="fill" id="fill"></div></div></div><span id="ptext"></span></div>
+
+<div class="card" id="nameCard">
+  <b>Your name</b>
+  <input class="name" id="student" placeholder="Type your name">
+</div>
+
+<section class="card" id="ex1"><div class="head"><div class="num">1</div><h2>How do you think you would react if someone tried to rob you?</h2></div><label class="lab">My answer (two or three sentences)<textarea data-q="My answer (two or three sentences)" placeholder="I think I would …" style="min-height:90px;font-weight:400"></textarea></label><button class="btn" onclick="saveForm('ex1',&quot;EX 1 · WHAT WOULD YOU DO?&quot;)">Save my answers</button><div class="fb" id="ex1_fb"></div></section>
+<section class="card" id="ex2"><div class="head"><div class="num">2</div><h2>You are going to read an article about an unsuccessful robbery. In which paragraph will you find this?</h2></div><div id="ex2_body"></div><button class="btn" onclick="checkPick('ex2')">Check</button><div class="fb" id="ex2_fb"></div></section>
+<section class="card" id="ex3"><div class="head"><div class="num">3</div><h2>Read the article. Put the sentences into the gaps. There is one sentence you do not need.</h2></div><div class="chips sticky" id="ex3_bank"></div><div id="ex3_body"></div><button class="btn" onclick="checkFill('ex3')">Check</button><div class="fb" id="ex3_fb"></div></section>
+<section class="card" id="ex4"><div class="head"><div class="num">4</div><h2>Read the strategy. Then tap the reporting verb in each quotation.</h2></div><div class="strategy"><b>STRATEGY · Introducing quotations</b><br>reporting verb + comma + single quote marks (‘…’), with the punctuation inside the quote marks:<br><i>He added, ‘Only until Friday. It must remain a secret!’</i><br>Use different reporting verbs to make your writing more interesting.</div><div id="ex4_body"></div><button class="btn" onclick="checkTap('ex4')">Check</button><div class="fb" id="ex4_fb"></div></section>
+<section class="card" id="ex5"><div class="head"><div class="num">5</div><h2>Complete the sentences with reporting verbs from the article.</h2></div><p class="tip">More than one answer may be possible.</p><div id="ex5_body"></div><button class="btn" onclick="checkTyped('ex5')">Check</button><div class="fb" id="ex5_fb"></div></section>
+<section class="card" id="ex6"><div class="head"><div class="num">6</div><h2>You are going to write a similar article. Choose a topic and plan it.</h2></div><div class="formrow"><span class="t">My topic</span><select data-q="Topic"><option value="">Choose…</option><option>My house was burgled while I was at home.</option><option>A famous artist gave me a painting and I lost it.</option><option>I committed a crime – by accident!</option><option>My own idea</option></select></div><label class="lab">Paragraph A: introduce the story and grab the reader’s attention<textarea data-q="Paragraph A: introduce the story and grab the reader’s attention" placeholder="Have you ever wondered … ? / I don’t think I’ll ever forget …" style="min-height:70px;font-weight:400"></textarea></label><label class="lab">Paragraph B: what happened first?<textarea data-q="Paragraph B: what happened first?" placeholder="" style="min-height:70px;font-weight:400"></textarea></label><label class="lab">Paragraph C: what happened next? What did you decide to do?<textarea data-q="Paragraph C: what happened next? What did you decide to do?" placeholder="" style="min-height:70px;font-weight:400"></textarea></label><label class="lab">Paragraph D: how did it finish? How did you feel?<textarea data-q="Paragraph D: how did it finish? How did you feel?" placeholder="" style="min-height:70px;font-weight:400"></textarea></label><label class="lab">Reporting verbs I want to use<textarea data-q="Reporting verbs I want to use" placeholder="whispered, insisted, …" style="min-height:50px;font-weight:400"></textarea></label><button class="btn" onclick="saveForm('ex6',&quot;EX 6 · MY PLAN&quot;)">Save my plan</button><div class="fb" id="ex6_fb"></div></section>
+<section class="card" id="ex7"><div class="head"><div class="num">7</div><h2>Write your article (120-180 words).</h2></div><p class="tip">Follow your plan. Use at least two direct quotations. The phrases turn green when you use them: try to use four or more.</p><textarea id="ex7_t" style="min-height:320px" placeholder="Title: …"></textarea><div class="counter"><span id="ex7_wc"></span><span id="ex7_wk"></span></div><div class="found" id="ex7_found"></div><p class="sub">Check your work. Did you …</p><div class="checks"><label><input type="checkbox"> follow the paragraph plan?</label><label><input type="checkbox"> use phrases to grab the reader’s attention?</label><label><input type="checkbox"> use different reporting verbs and some direct quotations?</label><label><input type="checkbox"> check your spelling, grammar and punctuation?</label></div><button class="btn" onclick="saveOpen('ex7')">Save my article</button><div class="fb" id="ex7_fb"></div></section>
+
+<section class="card final">
+  <h2>Finished?</h2>
+  <p style="margin:0;color:var(--muted)">Complete all the tasks, then send your homework to your teacher.</p>
+  <div class="checklist" id="cl"></div>
+  <button class="btn big" id="sendBtn" onclick="send()" disabled>Send to my teacher</button>
+  <div class="fb" id="fbS"></div>
+</section>
+
+</div>
+<script src="assets/back-home.js"></script>
+<script>
+const CFG = { homework: "8.9 The worst bank robber ever (magazine article)", scriptUrl: 'https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec', key: 'moody-hw-2026', bye: "Well done! \ud83c\udf89" };
+const TASKS = ["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "ex7"];
+
+const done={}, scores={}, notes={};
+TASKS.forEach(k=>done[k]=false);
+function $(id){ return document.getElementById(id); }
+function norm(v){ return String(v||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim(); }
+function loose(v){ return norm(v).replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim(); }
+function words(v){ return norm(v).split(' ').filter(Boolean).length; }
+function fb(id,t,c){ const e=$(id); e.textContent=t; e.className='fb '+(c||''); }
+let sent=false;
+function markDone(id){ done[id]=true; $(id).classList.add('done');
+  document.querySelectorAll('[data-after="'+id+'"]').forEach(s=>s.classList.remove('locked')); progress(); }
+function progress(){
+  const n=TASKS.filter(x=>done[x]).length;
+  $('fill').style.width=(n/TASKS.length*100)+'%'; $('ptext').textContent=n+' of '+TASKS.length+' tasks done';
+  $('cl').innerHTML=TASKS.map(x=>'<i class="'+(done[x]?'y':'')+'">'+x.slice(2)+'</i>').join('');
+  $('sendBtn').disabled = n<TASKS.length || sent;
+}
+function record(id,s,max){
+  const first=!scores[id]; if(first){ scores[id]={s,max}; if(window.HWR) HWR.snap(id); }
+  const msg = s===max ? 'Perfect! '+s+'/'+max+(first?'':' (first score '+scores[id].s+'/'+max+' saved)')
+    : (first?'Score saved: '+s+'/'+max+'.':'Your first score ('+scores[id].s+'/'+max+') is already saved.')+' Fix the red ones and check again.';
+  fb(id+'_fb', msg, s===max?'good':'warn'); markDone(id);
+}
+/* FILL: tap a gap, then a word */
+const FILL={};
+function setupFill(id,ex){ FILL[id]={...ex,fill:Array(ex.answers.length).fill(-1),mark:Array(ex.answers.length).fill(''),act:0}; renderFill(id); }
+function renderFill(id){ const t=FILL[id];
+  $(id+'_bank').innerHTML=t.bank.map((w,k)=>'<button class="chip '+(t.fill.includes(k)?'used':'')+'" onclick="fillChip(\''+id+'\','+k+')">'+w+'</button>').join('');
+  $(id+'_body').innerHTML=t.html.replace(/\[\[(\d+)\]\]/g,(m,n)=>{ n=+n; const v=t.fill[n];
+    return '<span class="slot '+(n===t.act?'active ':'')+t.mark[n]+'" onclick="fillSlot(\''+id+'\','+n+')">'+(v>=0?t.bank[v]:'&nbsp;')+'</span>'; }); }
+function fillSlot(id,i){ const t=FILL[id]; if(t.fill[i]>=0){ t.fill[i]=-1; t.mark[i]=''; } t.act=i; renderFill(id); }
+function fillChip(id,k){ const t=FILL[id]; if(t.fill.includes(k)) return; if(t.act<0) t.act=t.fill.indexOf(-1); if(t.act<0) return;
+  t.fill[t.act]=k; t.mark[t.act]=''; t.act=t.fill.indexOf(-1); renderFill(id); }
+function checkFill(id){ const t=FILL[id];
+  if(t.fill.includes(-1)) return fb(id+'_fb','Fill all the gaps first.','warn');
+  let s=0; t.answers.forEach((a,i)=>{ const ok=t.fill[i]===a; t.mark[i]=ok?'ok':'bad'; if(ok)s++; });
+  t.act=-1; renderFill(id); record(id,s,t.answers.length); }
+/* PICK: choose one option per item */
+const PICK={};
+function setupPick(id,ex){ PICK[id]={...ex,pick:Array(ex.items.length).fill(-1)};
+  $(id+'_body').innerHTML=ex.items.map((it,i)=>{ const opts=it[2]||ex.opts;
+    return '<div class="sortrow"><span class="txt">'+(ex.nonum?'':(i+1)+'. ')+it[0]+'</span><span class="btns">'+
+    opts.map((o,k)=>'<button class="pick" id="'+id+'_'+i+'_'+k+'" onclick="pickIt(\''+id+'\','+i+','+k+')">'+o+'</button>').join('')+'</span></div>'; }).join(''); }
+function pickIt(id,i,k){ const t=PICK[id]; t.pick[i]=k; const opts=t.items[i][2]||t.opts;
+  opts.forEach((_,j)=>{ const b=$(id+'_'+i+'_'+j); b.classList.remove('on','ok','bad'); if(j===k) b.classList.add('on'); }); }
+function checkPick(id){ const t=PICK[id];
+  if(t.pick.includes(-1)) return fb(id+'_fb','Answer all of them first.','warn');
+  let s=0; t.items.forEach((it,i)=>{ const b=$(id+'_'+i+'_'+t.pick[i]); b.classList.remove('on');
+    const good=[].concat(it[1]); const ok=good.includes(t.pick[i]); b.classList.add(ok?'ok':'bad'); if(ok)s++; });
+  record(id,s,t.items.length); if(t.after) t.after(); }
+/* TYPED: write the answer */
+const TYPED={};
+function setupTyped(id,ex){ TYPED[id]=ex; let g=0;
+  $(id+'_body').innerHTML=ex.items.map((it,i)=>{ let n=0;
+    const body=it.t.replace(/\[\[([^\]]*)\]\]/g,(m,inner)=>{ const p=inner.split('|'); const gid=id+'_'+i+'_'+(n++);
+      return '<input class="gap'+(p[2]?' wide':'')+'" id="'+gid+'" autocomplete="off" spellcheck="false" placeholder="'+(p[0]||'')+'" value="'+(p[1]||'').replace(/"/g,'&quot;')+'">'; });
+    return (ex.wrap?'<p class="para">':'<li>')+body+'<span class="key" id="'+id+'_k'+i+'"></span>'+(ex.wrap?'</p>':'</li>'); }).join('');
+  if(!ex.wrap) $(id+'_body').innerHTML='<ol class="items">'+$(id+'_body').innerHTML+'</ol>'; }
+function checkTyped(id){ const ex=TYPED[id]; let s=0,max=0,empty=false;
+  ex.items.forEach((it,i)=>it.a.forEach((_,j)=>{ if(!$(id+'_'+i+'_'+j).value.trim()) empty=true; }));
+  if(empty) return fb(id+'_fb','Write all the answers first.','warn');
+  ex.items.forEach((it,i)=>{ const miss=[];
+    it.a.forEach((acc,j)=>{ const inp=$(id+'_'+i+'_'+j); max++;
+      const v=ex.loose?loose(inp.value):norm(inp.value).replace(/[.!?,]+$/,'');
+      const ok=[].concat(acc).some(a=>(ex.loose?loose(a):norm(a))===v);
+      inp.classList.remove('ok','bad'); inp.classList.add(ok?'ok':'bad'); if(ok)s++; else miss.push([].concat(acc)[0]); });
+    const k=$(id+'_k'+i); if(miss.length){ k.textContent=(ex.keyLabel||'Answer: ')+miss.join(' / '); k.classList.add('on'); } else k.classList.remove('on'); });
+  record(id,s,max); }
+/* OPEN: free writing */
+const OPEN={};
+function setupOpen(id,ex){ OPEN[id]=ex; const ta=$(id+'_t'); if(!ta) return; ta.addEventListener('input',()=>liveOpen(id)); liveOpen(id); }
+function usedW(id,t){ const n=' '+loose(t)+' '; return (OPEN[id].track||[]).filter(w=>n.includes(' '+loose(w)+' ')||n.includes(' '+loose(w))); }
+function liveOpen(id){ const ex=OPEN[id], t=$(id+'_t').value, w=words(t), u=usedW(id,t);
+  if($(id+'_wc')){ $(id+'_wc').textContent=w+' words'; $(id+'_wc').className=(w>=ex.min&&(!ex.max||w<=ex.max))?'good':''; }
+  if($(id+'_wk')){ $(id+'_wk').textContent=u.length+' / '+(ex.need||0)+' phrases from the lesson'; $(id+'_wk').className=u.length>=(ex.need||0)?'good':''; }
+  if($(id+'_found')) $(id+'_found').innerHTML=(ex.track||[]).map(x=>'<span class="'+(u.includes(x)?'on':'')+'">'+x+'</span>').join(''); }
+function saveOpen(id){ const ex=OPEN[id], t=$(id+'_t').value.trim(), w=words(t);
+  if(w<ex.min) return fb(id+'_fb','Write a bit more ('+w+' words). Aim for '+ex.min+(ex.max?'–'+ex.max:'+')+'.','warn');
+  if(ex.need && usedW(id,t).length<ex.need) return fb(id+'_fb','Use at least '+ex.need+' phrases from the lesson (they turn green).','warn');
+  notes[id]=ex.label+' ('+w+' words; lesson phrases: '+(usedW(id,t).join(', ')||'none')+')\n\n'+t;
+  fb(id+'_fb',ex.saved||'Saved! ✔','good'); if(window.HWR) HWR.snap(id); markDone(id); }
+/* FORM: several answers the teacher checks */
+function saveForm(id,label){ const sec=$(id); const lines=[]; let empty=false;
+  sec.querySelectorAll('[data-q]').forEach(el=>{ let v='';
+    if(el.type==='checkbox'){ if(el.checked) lines.push('✔ '+el.dataset.q); return; }
+    v=el.value.trim(); if(!v){ empty=true; return; } lines.push(el.dataset.q+': '+v); });
+  if(empty) return fb(id+'_fb','Answer all of them first.','warn');
+  if(!lines.length) return fb(id+'_fb','Choose at least one.','warn');
+  notes[id]=label+'\n'+lines.join('\n'); fb(id+'_fb','Saved! Your teacher will check these answers. ✔','good'); if(window.HWR) HWR.snap(id); markDone(id); }
+/* SEND */
+const fromLink=new URLSearchParams(location.search).get('s');
+if(fromLink){ $('student').value=fromLink; $('nameCard').style.display='none'; }
+function send(){
+  const student=$('student').value.trim();
+  if(!student){ $('nameCard').style.display='block'; $('student').focus(); return fb('fbS','Please type your name at the top first.','warn'); }
+  let s=0,max=0; const parts=[];
+  Object.keys(scores).forEach(k=>{ s+=scores[k].s; max+=scores[k].max; parts.push('Ex'+k.slice(2)+' '+scores[k].s+'/'+scores[k].max); });
+  const open=TASKS.filter(k=>notes[k]).map(k=>notes[k]).join('\n\n');
+  const btn=$('sendBtn'); btn.disabled=true; fb('fbS','Sending...','');
+  fetch(CFG.scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({key:CFG.key,homework:CFG.homework,student,score:s,max,breakdown:parts.join(' · '),open,page:location.href.split('?')[0]})})
+  .then(()=>{ sent=true; fb('fbS','Sent! Your score: '+s+'/'+max+'. '+CFG.bye,'good'); btn.textContent='Sent ✓'; })
+  .catch(()=>{ btn.disabled=false; fb('fbS','Not sent. Check your internet and try again.','warn'); });
+}
+/* TAP: tap words in a sentence. [x] = must be tapped, (x) = either way is fine */
+const TAP={};
+function setupTap(id,ex){ TAP[id]=ex; ex.p=ex.items.map(t=>t.split(' ').map(w=>{ const m=w[0]==='['?1:w[0]==='('?2:0; return {w:m?w.replace(/^[\[(]/,'').replace(/[\])]/,''):w,m,on:false}; })); drawTap(id); }
+function drawTap(id,mark){ $(id+'_body').innerHTML=TAP[id].p.map((s,i)=>'<div class="tapline">'+(i+1)+'. '+s.map((x,k)=>'<button type="button" class="tw'+(x.on?' on':'')+(mark&&x.on&&x.m===0?' bad':'')+(mark&&x.m===1?(x.on?' ok':' bad'):'')+'" onclick="tapIt(\''+id+'\','+i+','+k+')">'+x.w+'</button>').join(' ')+'</div>').join(''); }
+function tapIt(id,i,k){ const x=TAP[id].p[i][k]; x.on=!x.on; drawTap(id); }
+function checkTap(id){ const t=TAP[id]; if(t.p.some(s=>!s.some(x=>x.on))) return fb(id+'_fb','Tap at least one word in every sentence.','warn');
+  let s=0; t.p.forEach(a=>{ if(a.every(x=>x.m===2||x.on===(x.m===1))) s++; }); drawTap(id,true); record(id,s,t.p.length); }
+
+setupPick('ex2',{"opts": ["1st", "2nd", "3rd", "4th"], "items": [["The author describes what happened first.", 1], ["The author says how the story finished and how they felt.", 3], ["The author describes what happened next and explains what they decided to do.", 2], ["The author introduces the story and grabs the reader’s attention.", 0]]});
+setupFill('ex3',{"bank": ["The robber looked at me in embarrassment.", "Quickly, I put the money into his rucksack.", "Have you ever wondered what you would do if someone tried to rob you?", "I realised this was a bank robbery!", "The young man didn’t say anything."], "html": "<div class=\"art\"><h3>The most ridiculous bank robbery ever!</h3><p class=\"orig\">Adapted from the workbook</p><p class=\"para\"><b>A</b> [[0]] I think about it a lot, because I work in a bank. One morning a young man in a hoodie came in with a rucksack on his back. I smiled and asked, ‘Good morning. Can I help you?’</p><p class=\"para\"><b>B</b> [[1]] He just pushed a piece of paper under the glass. ‘Can I help you?’ I repeated. He came closer and whispered, ‘Read the note.’ I tried, but his handwriting was awful. ‘Read it,’ he insisted, louder this time. ‘I can’t read your writing,’ I replied. ‘Please tell me what it says.’ ‘Put the money in the bag!’ he demanded.</p><p class=\"para\"><b>C</b> [[2]] It’s strange, but I wasn’t scared. I needed time, so I explained, ‘I can’t do that if you don’t have an account here. And,’ I continued, ‘you haven’t given me a bag.’ He tried to push his rucksack through the small gap under the glass. He pushed, I pulled, and it got stuck. I couldn’t stop laughing.</p><p class=\"para\"><b>D</b> [[3]] Then he pulled the bag out and ran away. When the police arrived, I gave them his note. It was on the back of an old envelope, and on the other side they found his name and address! I was glad that they arrested him, but I also felt a bit sorry for him.</p></div>", "answers": [2, 4, 3, 0]});
+setupTap('ex4',{"items": ["I smiled and [asked], ‘Can I help you?’", "‘Can I help you?’ I [repeated].", "He came closer and [whispered], ‘Read the note.’", "‘Read it,’ he [insisted], louder this time.", "‘I can’t read your writing,’ I [replied].", "‘Put the money in the bag!’ he [demanded].", "I [explained], ‘I can’t do that.’", "‘And,’ I [continued], ‘you haven’t given me a bag.’"]});
+setupTyped('ex5',{"loose": true, "keyLabel": "Possible answer: ", "items": [{"t": "The bank robber walked up to the counter and [[…]], ‘Put all the money in this bag!’", "a": [["demanded", "whispered", "insisted", "shouted", "said", "ordered"]]}, {"t": "When Tom [[…]], ‘When will I receive my wages?’ his employer [[…]], ‘When you’ve finished your work!’", "a": [["asked", "demanded"], ["replied", "answered", "insisted", "explained", "said", "shouted"]]}, {"t": "The police arrested a suspect, who [[…]], ‘I haven’t broken the law!’", "a": [["insisted", "repeated", "shouted", "said", "whispered", "replied", "explained", "claimed"]]}, {"t": "My sister [[…]], ‘I think I’ve lost my phone.’ I didn’t hear her, so she [[…]] more loudly, ‘I think I’ve lost my phone!’", "a": [["whispered", "said", "explained", "mumbled"], ["repeated", "insisted", "said"]]}]});
+setupOpen('ex7',{"min": 120, "max": 180, "need": 4, "track": ["Have you ever wondered", "ever forget", "to the test", "Are you one of those", "When I look back", "would have never thought", "asked", "repeated", "whispered", "insisted", "replied", "demanded", "explained", "continued", "added", "shouted", "promised"], "label": "EX 7 · MY ARTICLE"});
+
+progress();
+</script>
+</body>
+</html>

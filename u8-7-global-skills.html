@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.7 Say it well! · Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f8f7;--card:#fff;--ink:#22213a;--muted:#5f6f78;--brand:#0f766e;--brand2:#7c2d6b;--sun:#fbbf24;--line:#d3e8e4;--soft:#e2f3f0;--chipb:#a3d5cd;--trk:#d6e7e4;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--emoji:"💬"}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px 0;position:relative;overflow:hidden}
+.hero:after{content:var(--emoji);position:absolute;right:14px;top:-6px;font-size:120px;line-height:1;opacity:.22}
+.hero small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;margin:6px 0 6px;position:relative}
+.hero p{margin:0;opacity:.95;position:relative}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
+.prog{display:flex;gap:10px;align-items:center}
+.track{flex:1;height:12px;background:var(--trk);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.bar span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:border-color .3s;position:relative}
+.card.done{border-color:#9fe0b8}
+.head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;display:grid;place-items:center}
+.card.done .num{background:var(--ok)}
+.head h2{font-size:18px;margin:4px 0 0;line-height:1.35}
+.tip{font-size:14px;color:var(--muted);margin:-6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:12px;background:var(--soft);border-radius:14px}
+.chips.sticky{position:sticky;top:44px;z-index:4;box-shadow:0 6px 14px -10px rgba(40,20,90,.35)}
+.chip{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--chipb);color:var(--brand);border-radius:99px;padding:5px 13px;cursor:pointer}
+.chip.used{opacity:.3;cursor:default}
+ol.items{margin:0;padding-left:22px}
+ol.items li{margin:0 0 14px;padding-left:4px}
+.slot{display:inline-block;min-width:130px;border-bottom:2px dashed var(--brand);color:var(--brand);font-weight:800;text-align:center;padding:0 6px;cursor:pointer;border-radius:6px 6px 0 0}
+.slot.active{background:#fff6dc;border-bottom-color:var(--sun)}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{color:var(--bad)!important;border-color:var(--bad)!important;background:var(--badbg)!important}
+input.gap{font:inherit;font-weight:800;width:150px;max-width:100%;border:none;border-bottom:2px dashed var(--brand);color:var(--brand);background:transparent;padding:0 4px;outline:none;border-radius:6px 6px 0 0}
+input.gap.wide{width:100%;display:block;margin-top:4px}
+input.gap:focus{background:#fff6dc;border-bottom-color:var(--sun)}
+input.gap::placeholder{color:#b9b3c9;font-weight:600}
+.key{display:none;font-size:14px;color:var(--ok);font-weight:700;margin-top:2px}
+.key.on{display:block}
+textarea{font:inherit;width:100%;min-height:76px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;margin-top:6px;background:#fff;color:var(--ink)}
+textarea:focus,.name:focus{outline:none;border-color:var(--brand)}
+.name{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:#fff}
+.btn{font:inherit;font-weight:800;font-size:17px;background:var(--sun);color:#22213a;border:none;border-radius:14px;padding:11px 22px;cursor:pointer;margin-top:6px}
+.btn.big{background:var(--brand);color:#fff;width:100%;padding:15px;font-size:19px}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{font-weight:800;margin-top:10px}
+.fb.good{color:var(--ok)}.fb.warn{color:#c2410c}
+.final{text-align:center}
+.final h2{font-family:'Baloo 2',sans-serif;font-size:26px;margin:0 0 4px}
+.checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e8e3f3;color:var(--muted);font-weight:800;display:grid;place-items:center}
+.checklist i.y{background:var(--ok);color:#fff}
+.player{background:linear-gradient(135deg,#1f2a44,#2b3d66);color:#fff;border-radius:16px;padding:14px 14px 10px;margin:0 0 14px}
+.player b{font-family:'Baloo 2',sans-serif;font-size:18px}
+.player iframe{width:100%;height:110px;border:0;border-radius:12px;margin-top:8px;background:#fff}
+.player a{color:#9fd9ff;font-size:14px}
+.sortrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sortrow .txt{flex:1 1 260px;font-weight:600}
+.sortrow .btns{display:flex;flex-wrap:wrap;gap:6px}
+.pick{font:inherit;font-weight:800;font-size:14px;padding:6px 11px;border:2px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;color:var(--ink)}
+.pick.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.strategy{background:#fff6dc;border-radius:14px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.strategy ul{margin:6px 0 0;padding-left:20px}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--brand2)}
+.counter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800;color:var(--muted);margin-top:6px}
+.counter .good{color:var(--ok)}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.found span{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#eef1f6;color:#9aa3b2}
+.found span.on{background:var(--okbg);color:var(--ok)}
+.locked>*:not(.lockmsg){filter:blur(3px);pointer-events:none;user-select:none;opacity:.5}
+.lockmsg{display:none}
+.locked .lockmsg{display:grid;place-items:center;position:absolute;inset:0;z-index:3;font-weight:800;color:var(--ink);text-align:center;padding:20px}
+.locked .lockmsg span{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.para{line-height:2.2;margin:0 0 10px}
+.dlg{background:var(--soft);border-radius:16px;padding:12px;line-height:2.1}
+.dlg p{margin:4px 0}
+.dlg b.sp{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:26px;font-size:13px;margin-right:6px}
+.dlg b.sp.b{background:var(--brand2)}
+.orig{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.formrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.formrow .t{flex:1 1 240px;font-weight:600}
+.formrow select,.formrow input[type=text]{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:#fff;color:var(--ink)}
+.formrow input[type=text]{flex:1 1 160px}
+.checks label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-weight:600}
+.checks input{width:20px;height:20px;margin-top:3px;flex:none}
+.hint{font-size:14px;color:var(--muted)}
+
+
+.rule{background:var(--soft);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.rule b.h{display:block;font-family:'Baloo 2',sans-serif;font-size:18px;color:#c2410c}
+.rule .line{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-weight:800;font-size:13px;color:var(--brand2)}
+.rule .line i{flex:1;height:4px;background:var(--brand2);border-radius:4px}
+.rule .line span.f{color:#c2410c}
+.forms{display:flex;flex-wrap:wrap;gap:6px}
+.forms span{background:var(--brand2);color:#fff;border-radius:10px;padding:3px 10px;font-weight:800;font-size:14px}
+.mess{background:#f1f2f6;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;color:var(--muted)}
+.tl{display:grid;gap:12px}
+.tlrow{display:flex;gap:12px}
+.tlrow .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand2);color:#fff;font-weight:800;display:grid;place-items:center}
+.tlbody{flex:1}
+
+
+.tapline{padding:10px 0;border-bottom:1px solid var(--line);line-height:2.1;font-weight:600}
+.tw{font:inherit;border:none;background:transparent;color:var(--ink);padding:1px 4px;border-radius:8px;cursor:pointer;border-bottom:3px solid transparent}
+.tw.on{background:var(--soft);border-bottom-color:var(--brand);color:var(--brand);font-weight:800}
+.post{background:var(--soft);border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.post b{color:var(--brand)}
+.art{background:#fffdf7;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.art h3{font-family:'Baloo 2',sans-serif;font-size:25px;line-height:1.1;margin:0 0 4px;color:var(--brand2)}
+.art .slot{min-width:min(260px,100%)}
+.poster{background:var(--brand2);color:#fff;border-radius:16px;padding:12px 16px;margin:0 0 10px;font-family:'Baloo 2',sans-serif;font-size:23px;line-height:1.1}
+.lab{display:block;font-weight:800;margin-top:12px}
+.chip{max-width:100%;text-align:left}.formrow select{max-width:100%}
+.sub{font-weight:800;color:var(--brand2);margin:14px 0 4px}
+</style>
+<script src="assets/hw-report.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <small>Unit 8 · 8.7 Global skills</small>
+  <h1>Say it well!</h1>
+  <p>Good communication skills: what helps and what gets in the way</p>
+</header>
+
+<div class="bar"><div class="prog"><div class="track"><div class="fill" id="fill"></div></div></div><span id="ptext"></span></div>
+
+<div class="card" id="nameCard">
+  <b>Your name</b>
+  <input class="name" id="student" placeholder="Type your name">
+</div>
+
+<section class="card" id="ex1"><div class="head"><div class="num">1</div><h2>What can you remember about the leaflet from our lesson? Complete the tips with the verbs.</h2></div><p class="tip">Tap a gap, then tap a word. Each one is used once.</p><div class="chips sticky" id="ex1_bank"></div><div id="ex1_body"></div><button class="btn" onclick="checkFill('ex1')">Check</button><div class="fb" id="ex1_fb"></div></section>
+<section class="card" id="ex2"><div class="head"><div class="num">2</div><h2>Listen to someone giving a training course for customer service assistants. Does she mention these skills?</h2></div><div class="player"><b>🎧 Track 8.07 · Customer service training</b><iframe src="https://drive.google.com/file/d/1IuVUDHhvThAD7hcKSpiCvxrRW5-LhyB-/preview" allow="autoplay"></iframe><a href="https://drive.google.com/file/d/1IuVUDHhvThAD7hcKSpiCvxrRW5-LhyB-/view" target="_blank" rel="noopener">Audio not playing? Open it here</a></div><div id="ex2_body"></div><button class="btn" onclick="checkPick('ex2')">Check</button><div class="fb" id="ex2_fb"></div></section>
+<section class="card" id="ex3"><div class="head"><div class="num">3</div><h2>Listen again (track 8.07). What does the speaker say? Choose the correct answer.</h2></div><div id="ex3_body"></div><button class="btn" onclick="checkPick('ex3')">Check</button><div class="fb" id="ex3_fb"></div></section>
+<section class="card" id="ex4"><div class="head"><div class="num">4</div><h2>Four young people talk about communication at work. Which tip does each comment match?</h2></div><p class="tip">Sometimes two answers are possible. Choose the best one for you.</p><div id="ex4_body"></div><button class="btn" onclick="checkPick('ex4')">Check</button><div class="fb" id="ex4_fb"></div></section>
+<section class="card" id="ex5"><div class="head"><div class="num">5</div><h2>Match the rules to the words.</h2></div><p class="tip">Tap a gap, then tap a word. Each one is used once.</p><div class="poster">FIVE THINGS <span style="background:#fff;color:var(--brand2);padding:0 8px;border-radius:6px">NOT</span> TO DO IN MEETINGS</div><div class="chips sticky" id="ex5_bank"></div><div id="ex5_body"></div><button class="btn" onclick="checkFill('ex5')">Check</button><div class="fb" id="ex5_fb"></div></section>
+<section class="card" id="ex6"><div class="head"><div class="num">6</div><h2>Two friends are discussing what they have learned. Complete the dialogue.</h2></div><p class="tip">Tap a gap, then tap a word. Each one is used once.</p><div class="chips sticky" id="ex6_bank"></div><div id="ex6_body"></div><button class="btn" onclick="checkFill('ex6')">Check</button><div class="fb" id="ex6_fb"></div></section>
+<section class="card" id="ex7"><div class="head"><div class="num">7</div><h2>You are applying for a part-time job in a mobile phone shop. They ask you to write a short statement: what are the most important communication skills for this job? (60-120 words)</h2></div><p class="tip">Choose three or four skills and explain why a shop assistant needs them. The phrases turn green when you use them.</p><textarea id="ex7_t" style="min-height:220px" placeholder="I think the most important skill for a shop assistant is …"></textarea><div class="counter"><span id="ex7_wc"></span><span id="ex7_wk"></span></div><div class="found" id="ex7_found"></div><button class="btn" onclick="saveOpen('ex7')">Save my text</button><div class="fb" id="ex7_fb"></div></section>
+
+<section class="card final">
+  <h2>Finished?</h2>
+  <p style="margin:0;color:var(--muted)">Complete all the tasks, then send your homework to your teacher.</p>
+  <div class="checklist" id="cl"></div>
+  <button class="btn big" id="sendBtn" onclick="send()" disabled>Send to my teacher</button>
+  <div class="fb" id="fbS"></div>
+</section>
+
+</div>
+<script src="assets/back-home.js"></script>
+<script>
+const CFG = { homework: "8.7 Say it well! (communication skills)", scriptUrl: 'https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec', key: 'moody-hw-2026', bye: "Well done! \ud83c\udf89" };
+const TASKS = ["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "ex7"];
+
+const done={}, scores={}, notes={};
+TASKS.forEach(k=>done[k]=false);
+function $(id){ return document.getElementById(id); }
+function norm(v){ return String(v||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim(); }
+function loose(v){ return norm(v).replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim(); }
+function words(v){ return norm(v).split(' ').filter(Boolean).length; }
+function fb(id,t,c){ const e=$(id); e.textContent=t; e.className='fb '+(c||''); }
+let sent=false;
+function markDone(id){ done[id]=true; $(id).classList.add('done');
+  document.querySelectorAll('[data-after="'+id+'"]').forEach(s=>s.classList.remove('locked')); progress(); }
+function progress(){
+  const n=TASKS.filter(x=>done[x]).length;
+  $('fill').style.width=(n/TASKS.length*100)+'%'; $('ptext').textContent=n+' of '+TASKS.length+' tasks done';
+  $('cl').innerHTML=TASKS.map(x=>'<i class="'+(done[x]?'y':'')+'">'+x.slice(2)+'</i>').join('');
+  $('sendBtn').disabled = n<TASKS.length || sent;
+}
+function record(id,s,max){
+  const first=!scores[id]; if(first){ scores[id]={s,max}; if(window.HWR) HWR.snap(id); }
+  const msg = s===max ? 'Perfect! '+s+'/'+max+(first?'':' (first score '+scores[id].s+'/'+max+' saved)')
+    : (first?'Score saved: '+s+'/'+max+'.':'Your first score ('+scores[id].s+'/'+max+') is already saved.')+' Fix the red ones and check again.';
+  fb(id+'_fb', msg, s===max?'good':'warn'); markDone(id);
+}
+/* FILL: tap a gap, then a word */
+const FILL={};
+function setupFill(id,ex){ FILL[id]={...ex,fill:Array(ex.answers.length).fill(-1),mark:Array(ex.answers.length).fill(''),act:0}; renderFill(id); }
+function renderFill(id){ const t=FILL[id];
+  $(id+'_bank').innerHTML=t.bank.map((w,k)=>'<button class="chip '+(t.fill.includes(k)?'used':'')+'" onclick="fillChip(\''+id+'\','+k+')">'+w+'</button>').join('');
+  $(id+'_body').innerHTML=t.html.replace(/\[\[(\d+)\]\]/g,(m,n)=>{ n=+n; const v=t.fill[n];
+    return '<span class="slot '+(n===t.act?'active ':'')+t.mark[n]+'" onclick="fillSlot(\''+id+'\','+n+')">'+(v>=0?t.bank[v]:'&nbsp;')+'</span>'; }); }
+function fillSlot(id,i){ const t=FILL[id]; if(t.fill[i]>=0){ t.fill[i]=-1; t.mark[i]=''; } t.act=i; renderFill(id); }
+function fillChip(id,k){ const t=FILL[id]; if(t.fill.includes(k)) return; if(t.act<0) t.act=t.fill.indexOf(-1); if(t.act<0) return;
+  t.fill[t.act]=k; t.mark[t.act]=''; t.act=t.fill.indexOf(-1); renderFill(id); }
+function checkFill(id){ const t=FILL[id];
+  if(t.fill.includes(-1)) return fb(id+'_fb','Fill all the gaps first.','warn');
+  let s=0; t.answers.forEach((a,i)=>{ const ok=t.fill[i]===a; t.mark[i]=ok?'ok':'bad'; if(ok)s++; });
+  t.act=-1; renderFill(id); record(id,s,t.answers.length); }
+/* PICK: choose one option per item */
+const PICK={};
+function setupPick(id,ex){ PICK[id]={...ex,pick:Array(ex.items.length).fill(-1)};
+  $(id+'_body').innerHTML=ex.items.map((it,i)=>{ const opts=it[2]||ex.opts;
+    return '<div class="sortrow"><span class="txt">'+(ex.nonum?'':(i+1)+'. ')+it[0]+'</span><span class="btns">'+
+    opts.map((o,k)=>'<button class="pick" id="'+id+'_'+i+'_'+k+'" onclick="pickIt(\''+id+'\','+i+','+k+')">'+o+'</button>').join('')+'</span></div>'; }).join(''); }
+function pickIt(id,i,k){ const t=PICK[id]; t.pick[i]=k; const opts=t.items[i][2]||t.opts;
+  opts.forEach((_,j)=>{ const b=$(id+'_'+i+'_'+j); b.classList.remove('on','ok','bad'); if(j===k) b.classList.add('on'); }); }
+function checkPick(id){ const t=PICK[id];
+  if(t.pick.includes(-1)) return fb(id+'_fb','Answer all of them first.','warn');
+  let s=0; t.items.forEach((it,i)=>{ const b=$(id+'_'+i+'_'+t.pick[i]); b.classList.remove('on');
+    const good=[].concat(it[1]); const ok=good.includes(t.pick[i]); b.classList.add(ok?'ok':'bad'); if(ok)s++; });
+  record(id,s,t.items.length); if(t.after) t.after(); }
+/* TYPED: write the answer */
+const TYPED={};
+function setupTyped(id,ex){ TYPED[id]=ex; let g=0;
+  $(id+'_body').innerHTML=ex.items.map((it,i)=>{ let n=0;
+    const body=it.t.replace(/\[\[([^\]]*)\]\]/g,(m,inner)=>{ const p=inner.split('|'); const gid=id+'_'+i+'_'+(n++);
+      return '<input class="gap'+(p[2]?' wide':'')+'" id="'+gid+'" autocomplete="off" spellcheck="false" placeholder="'+(p[0]||'')+'" value="'+(p[1]||'').replace(/"/g,'&quot;')+'">'; });
+    return (ex.wrap?'<p class="para">':'<li>')+body+'<span class="key" id="'+id+'_k'+i+'"></span>'+(ex.wrap?'</p>':'</li>'); }).join('');
+  if(!ex.wrap) $(id+'_body').innerHTML='<ol class="items">'+$(id+'_body').innerHTML+'</ol>'; }
+function checkTyped(id){ const ex=TYPED[id]; let s=0,max=0,empty=false;
+  ex.items.forEach((it,i)=>it.a.forEach((_,j)=>{ if(!$(id+'_'+i+'_'+j).value.trim()) empty=true; }));
+  if(empty) return fb(id+'_fb','Write all the answers first.','warn');
+  ex.items.forEach((it,i)=>{ const miss=[];
+    it.a.forEach((acc,j)=>{ const inp=$(id+'_'+i+'_'+j); max++;
+      const v=ex.loose?loose(inp.value):norm(inp.value).replace(/[.!?,]+$/,'');
+      const ok=[].concat(acc).some(a=>(ex.loose?loose(a):norm(a))===v);
+      inp.classList.remove('ok','bad'); inp.classList.add(ok?'ok':'bad'); if(ok)s++; else miss.push([].concat(acc)[0]); });
+    const k=$(id+'_k'+i); if(miss.length){ k.textContent=(ex.keyLabel||'Answer: ')+miss.join(' / '); k.classList.add('on'); } else k.classList.remove('on'); });
+  record(id,s,max); }
+/* OPEN: free writing */
+const OPEN={};
+function setupOpen(id,ex){ OPEN[id]=ex; const ta=$(id+'_t'); if(!ta) return; ta.addEventListener('input',()=>liveOpen(id)); liveOpen(id); }
+function usedW(id,t){ const n=' '+loose(t)+' '; return (OPEN[id].track||[]).filter(w=>n.includes(' '+loose(w)+' ')||n.includes(' '+loose(w))); }
+function liveOpen(id){ const ex=OPEN[id], t=$(id+'_t').value, w=words(t), u=usedW(id,t);
+  if($(id+'_wc')){ $(id+'_wc').textContent=w+' words'; $(id+'_wc').className=(w>=ex.min&&(!ex.max||w<=ex.max))?'good':''; }
+  if($(id+'_wk')){ $(id+'_wk').textContent=u.length+' / '+(ex.need||0)+' phrases from the lesson'; $(id+'_wk').className=u.length>=(ex.need||0)?'good':''; }
+  if($(id+'_found')) $(id+'_found').innerHTML=(ex.track||[]).map(x=>'<span class="'+(u.includes(x)?'on':'')+'">'+x+'</span>').join(''); }
+function saveOpen(id){ const ex=OPEN[id], t=$(id+'_t').value.trim(), w=words(t);
+  if(w<ex.min) return fb(id+'_fb','Write a bit more ('+w+' words). Aim for '+ex.min+(ex.max?'–'+ex.max:'+')+'.','warn');
+  if(ex.need && usedW(id,t).length<ex.need) return fb(id+'_fb','Use at least '+ex.need+' phrases from the lesson (they turn green).','warn');
+  notes[id]=ex.label+' ('+w+' words; lesson phrases: '+(usedW(id,t).join(', ')||'none')+')\n\n'+t;
+  fb(id+'_fb',ex.saved||'Saved! ✔','good'); if(window.HWR) HWR.snap(id); markDone(id); }
+/* FORM: several answers the teacher checks */
+function saveForm(id,label){ const sec=$(id); const lines=[]; let empty=false;
+  sec.querySelectorAll('[data-q]').forEach(el=>{ let v='';
+    if(el.type==='checkbox'){ if(el.checked) lines.push('✔ '+el.dataset.q); return; }
+    v=el.value.trim(); if(!v){ empty=true; return; } lines.push(el.dataset.q+': '+v); });
+  if(empty) return fb(id+'_fb','Answer all of them first.','warn');
+  if(!lines.length) return fb(id+'_fb','Choose at least one.','warn');
+  notes[id]=label+'\n'+lines.join('\n'); fb(id+'_fb','Saved! Your teacher will check these answers. ✔','good'); if(window.HWR) HWR.snap(id); markDone(id); }
+/* SEND */
+const fromLink=new URLSearchParams(location.search).get('s');
+if(fromLink){ $('student').value=fromLink; $('nameCard').style.display='none'; }
+function send(){
+  const student=$('student').value.trim();
+  if(!student){ $('nameCard').style.display='block'; $('student').focus(); return fb('fbS','Please type your name at the top first.','warn'); }
+  let s=0,max=0; const parts=[];
+  Object.keys(scores).forEach(k=>{ s+=scores[k].s; max+=scores[k].max; parts.push('Ex'+k.slice(2)+' '+scores[k].s+'/'+scores[k].max); });
+  const open=TASKS.filter(k=>notes[k]).map(k=>notes[k]).join('\n\n');
+  const btn=$('sendBtn'); btn.disabled=true; fb('fbS','Sending...','');
+  fetch(CFG.scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({key:CFG.key,homework:CFG.homework,student,score:s,max,breakdown:parts.join(' · '),open,page:location.href.split('?')[0]})})
+  .then(()=>{ sent=true; fb('fbS','Sent! Your score: '+s+'/'+max+'. '+CFG.bye,'good'); btn.textContent='Sent ✓'; })
+  .catch(()=>{ btn.disabled=false; fb('fbS','Not sent. Check your internet and try again.','warn'); });
+}
+/* TAP: tap words in a sentence. [x] = must be tapped, (x) = either way is fine */
+const TAP={};
+function setupTap(id,ex){ TAP[id]=ex; ex.p=ex.items.map(t=>t.split(' ').map(w=>{ const m=w[0]==='['?1:w[0]==='('?2:0; return {w:m?w.replace(/^[\[(]/,'').replace(/[\])]/,''):w,m,on:false}; })); drawTap(id); }
+function drawTap(id,mark){ $(id+'_body').innerHTML=TAP[id].p.map((s,i)=>'<div class="tapline">'+(i+1)+'. '+s.map((x,k)=>'<button type="button" class="tw'+(x.on?' on':'')+(mark&&x.on&&x.m===0?' bad':'')+(mark&&x.m===1?(x.on?' ok':' bad'):'')+'" onclick="tapIt(\''+id+'\','+i+','+k+')">'+x.w+'</button>').join(' ')+'</div>').join(''); }
+function tapIt(id,i,k){ const x=TAP[id].p[i][k]; x.on=!x.on; drawTap(id); }
+function checkTap(id){ const t=TAP[id]; if(t.p.some(s=>!s.some(x=>x.on))) return fb(id+'_fb','Tap at least one word in every sentence.','warn');
+  let s=0; t.p.forEach(a=>{ if(a.every(x=>x.m===2||x.on===(x.m===1))) s++; }); drawTap(id,true); record(id,s,t.p.length); }
+
+setupFill('ex1',{"bank": ["be", "get", "give", "keep", "listen", "respect", "show", "speak", "use"], "html": "<ol class=\"items\"><li>[[0]] carefully</li><li>[[1]] empathy</li><li>[[2]] friendly and polite</li><li>[[3]] an open mind</li><li>[[4]] non-verbal communication</li><li>[[5]] others</li><li>[[6]] clearly</li><li>[[7]] feedback</li><li>[[8]] to the point</li></ol>", "answers": [4, 6, 0, 3, 8, 5, 7, 2, 1]});
+setupPick('ex2',{"opts": ["Yes", "No"], "items": [["listen carefully", 0], ["show empathy", 0], ["be friendly and polite", 0], ["keep an open mind", 0], ["use non-verbal communication", 0], ["respect others", 0], ["speak clearly", 0], ["give feedback", 1], ["get to the point", 0]]});
+setupPick('ex3',{"items": [["How can you show a customer that you are willing to help them?", 1, ["by speaking fast", "by being friendly and polite", "by offering a discount"]], ["What does it show if you make eye contact, nod and ask questions?", 0, ["that you are listening carefully", "that you are in a hurry", "that you know the answer"]], ["What makes it easier to change your mind?", 2, ["a good manager", "a lot of time", "having an open mind"]], ["Why is it important to show empathy to customers?", 1, ["It makes them buy more.", "It tells them you understand how they feel.", "It makes the conversation shorter."]], ["How will the other person know you are taking them seriously?", 0, ["if you treat them with respect", "if you never smile", "if you write everything down"]], ["What do customers NOT want you to do?", 2, ["ask questions", "look at them", "talk too much or give your opinion"]]]});
+setupPick('ex4',{"nonum": true, "items": [["<b>Amelie</b>: Some people talk for ages in meetings. It is rude, because others have ideas too, and after a while nobody listens. Say it quickly and simply, then let someone else speak.", [0, 2], ["get to the point", "show empathy", "respect others", "give feedback"]], ["<b>Rob</b>: In a video call, look at the speaker and nod. Say “I see” or “That’s interesting”. Ask questions too: they show that you want to know more.", [1, 3], ["speak clearly", "listen carefully", "give feedback", "use non-verbal communication"]], ["<b>Cate</b>: We discuss serious topics, and you won’t always be right. Hear everyone’s point of view, and be ready to change your mind. Other people’s opinions are as valuable as yours.", [0, 3], ["keep an open mind", "speak clearly", "get to the point", "respect others"]], ["<b>New guy</b>: It’s easy to upset people if you don’t try to understand how they feel. And tell your colleagues when they do something well, or when they could do it better.", [2, 0], ["give feedback", "get to the point", "show empathy", "use non-verbal communication"]]]});
+setupFill('ex5',{"bank": ["gossip", "mumble", "offend someone", "ramble", "whisper"], "html": "<ol class=\"items\"><li>talk continuously or too much: [[0]]</li><li>speak very quietly: [[1]]</li><li>talk about people’s private lives: [[2]]</li><li>speak quietly and unclearly: [[3]]</li><li>make someone upset or annoyed: [[4]]</li></ol>", "answers": [3, 4, 0, 1, 2]});
+setupFill('ex6',{"bank": ["be friendly", "empathy", "get to the point", "give feedback", "listening carefully", "mumble", "non-verbal communication", "offend", "open mind", "ramble", "respect", "speak clearly"], "html": "<div class=\"dlg\"><p><b class=\"sp\">A</b>OK, so first, it’s important to [[0]], especially in meetings. Don’t whisper or [[1]]. Make sure people can hear you.</p><p><b class=\"sp b\">B</b>Right, and don’t [[2]], either. [[3]] quickly and don’t talk for too long. What else?</p><p><b class=\"sp\">A</b>When you meet someone, [[4]] and polite. It’s always good to smile and make eye contact.</p><p><b class=\"sp b\">B</b>Yes, in fact, [[5]] is just as important as what you say. Like, nodding to show you understand.</p><p><b class=\"sp\">A</b>Yeah, exactly. It shows you’re [[6]], and asking questions helps with that too.</p><p><b class=\"sp b\">B</b>But also, it’s good to [[7]]. Like saying ‘well done’ if a colleague does a good job.</p><p><b class=\"sp\">A</b>And it’s important to show that you [[8]] other people and their ideas, even if you don’t agree. You should never be rude or you might [[9]] someone.</p><p><b class=\"sp b\">B</b>OK, so think about people’s reactions to what you say. Have some [[10]] because you need to try and understand how they feel.</p><p><b class=\"sp\">A</b>You also need to keep an [[11]]. You know, that you’re ready to change your opinion if someone makes a good argument.</p><p><b class=\"sp b\">B</b>Yes, that’s true.</p></div>", "answers": [11, 5, 9, 2, 0, 6, 4, 3, 10, 7, 1, 8]});
+setupOpen('ex7',{"min": 60, "max": 120, "need": 4, "track": ["listen carefully", "empathy", "friendly and polite", "open mind", "non-verbal communication", "respect", "speak clearly", "feedback", "get to the point", "mumble", "ramble", "offend"], "label": "EX 7 · PHONE SHOP STATEMENT"});
+
+progress();
+</script>
+</body>
+</html>
