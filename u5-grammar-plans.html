@@ -105,6 +105,8 @@ textarea{font:inherit;width:100%;min-height:120px;border:1.5px solid var(--line)
 .checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
 .checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e8e4da;color:var(--muted);font-weight:800;display:grid;place-items:center}
 .checklist i.y{background:var(--ok);color:#fff}
+.gapin{font:inherit;font-weight:800;color:var(--brand);border:none;border-bottom:2px dashed var(--brand);background:transparent;padding:0 4px;border-radius:6px 6px 0 0;text-align:center;max-width:100%}
+.gapin:focus{outline:none;background:var(--soft)}
 </style>
 <script src="assets/hw-report.js"></script>
 </head>
@@ -295,6 +297,19 @@ R.write = function(id, t){
     notes[id]=id.toUpperCase()+' ('+t.short+')\n'+t.boxes.map((b,i)=>b.label+': '+txt[i]).join('\n')+(miss.length?'\nNot found: '+miss.join(', '):'');
     if(window.HWR) HWR.snap(id);
     fb(id+'_fb', miss.length?'Saved! Tip: try to add the grey ones too, then save again.':'Saved! Everything is there 🎉', miss.length?'warn':'good'); markDone(id); };
+};
+
+/* type: {type:'type', text:'... {ans/alt} ...'} -> typed gaps inside the text */
+R.type = function(id, t){
+  const G=[]; let k=0;
+  const html=esc(t.text).replace(/\{(.+?)\}/g,(m0,w)=>{ const alts=w.split('/'); G.push(alts); const i=k++;
+    const sz=Math.max(6,Math.max(...alts.map(a=>a.length))+2);
+    return '<input class="gapin" id="'+id+'_g'+i+'" size="'+sz+'" autocomplete="off" autocapitalize="off" spellcheck="false">'; });
+  $(id+'_b').innerHTML='<div class="para">'+html.replace(/\n/g,'<br>')+'</div>';
+  $(id+'_c').onclick=()=>{ const v=G.map((_,i)=>$(id+'_g'+i).value); if(v.some(x=>!x.trim())) return fb(id+'_fb','Write a word in every gap.','warn');
+    let s=0; const wrong=[]; v.forEach((x,i)=>{ const g=G[i].map(norm).includes(norm(x)); ok($(id+'_g'+i),g); if(g)s++; else wrong.push(x); });
+    if(!notes[id] && wrong.length) notes[id]=id.toUpperCase()+' first-try mistakes: '+wrong.join(', ');
+    const [msg,c]=score(id,s,G.length); fb(id+'_fb',msg,c); markDone(id); };
 };
 
 /* ---------- page ---------- */

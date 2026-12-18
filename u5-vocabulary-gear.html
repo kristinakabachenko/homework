@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 5 Vocabulary 5A · Gear up · Homework</title>
+<title>Unit 5 Vocabulary 5A · Activities, gear and places · Homework</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffbed;--card:#fff;--ink:#1f2328;--muted:#5f6670;--brand:#af7e04;--brand2:#8a6303;--gold:#ffdc4a;--sun:#ffc23d;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--line:#f1e6bd;--soft:#fff6b6}
+:root{--bg:#f7f3ea;--card:#fff;--ink:#1f2328;--muted:#5f6670;--brand:#4f6b4a;--brand2:#3f5d8f;--gold:#c9d5e8;--sun:#ffc23d;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--line:#e4ddd0;--soft:#dfe6d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
-.hero{background:linear-gradient(135deg,#e0a60a 0%,#af7e04 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px;position:relative;overflow:hidden}
-.hero:after{content:"\1F45F";position:absolute;right:14px;top:-6px;font-size:120px;line-height:1;opacity:.22}
+.hero{background:linear-gradient(135deg,#8ea383 0%,#3f5d8f 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px;position:relative;overflow:hidden}
+.hero:after{content:"\26F3";position:absolute;right:14px;top:-6px;font-size:120px;line-height:1;opacity:.22}
 .hero small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .hero h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;margin:6px 0}
 .hero p{margin:0;opacity:.95}
@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color
 .goal b{font-family:'Baloo 2',sans-serif;font-size:19px}
 .goal p{margin:4px 0 0}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
-.track{height:12px;background:#f0e3b0;border-radius:99px;overflow:hidden}
+.track{height:12px;background:#e4ddd0;border-radius:99px;overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
 .bar span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:22px;transition:border-color .3s}
@@ -105,6 +105,8 @@ textarea{font:inherit;width:100%;min-height:120px;border:1.5px solid var(--line)
 .checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
 .checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e8e4da;color:var(--muted);font-weight:800;display:grid;place-items:center}
 .checklist i.y{background:var(--ok);color:#fff}
+.gapin{font:inherit;font-weight:800;color:var(--brand);border:none;border-bottom:2px dashed var(--brand);background:transparent;padding:0 4px;border-radius:6px 6px 0 0;text-align:center;max-width:100%}
+.gapin:focus{outline:none;background:var(--soft)}
 </style>
 <script src="assets/hw-report.js"></script>
 </head>
@@ -113,9 +115,9 @@ textarea{font:inherit;width:100%;min-height:120px;border:1.5px solid var(--line)
 <header class="hero">
   <small>Unit 5 · Relax · Vocabulary homework</small>
   <h1>Gear up!</h1>
-  <p>In, on, at · bring, borrow, hire · brand new or falling apart?</p>
+  <p>go / play / do · the gear · the place · in or on?</p>
 </header>
-<div class="goal"><b>Your goal</b><p>Talk about your sports things: where you use them, how you get them and what condition they are in.</p></div>
+<div class="goal"><b>Your goal</b><p>Write about sports and activities with the right verb, gear and place.</p></div>
 <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext"></span></div>
 <div class="card" id="nameCard"><b>Your name</b><input class="name" id="student" placeholder="Type your name"></div>
 <div id="tasks"></div>
@@ -128,7 +130,7 @@ textarea{font:inherit;width:100%;min-height:120px;border:1.5px solid var(--line)
 </section>
 </div>
 <script>
-const HW = {"name": "Unit 5 Vocabulary 5A · Gear up", "scriptUrl": "https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec", "key": "moody-hw-2026", "tasks": [{"type": "cards", "title": "Learn the words. First flip the cards, then test yourself.", "cards": [{"w": "on the court", "e": "🎾", "ua": "на корті", "ex": "We play tennis ___ near my flat.", "def": "on a place with lines for tennis or basketball"}, {"w": "on the pitch", "e": "⚽", "ua": "на (футбольному) полі", "ex": "The players are ___ now.", "def": "on the grass where people play football"}, {"w": "on the track", "e": "🏃", "ua": "на біговій доріжці", "ex": "I run ten laps ___.", "def": "on the round road for running"}, {"w": "in the pool", "e": "🏊", "ua": "у басейні", "ex": "I swim ___ twice a week.", "def": "in the water of a swimming pool"}, {"w": "at the gym", "e": "🏋️", "ua": "у спортзалі", "ex": "She does yoga ___ on Mondays.", "def": "in a building with sports machines"}, {"w": "hire", "e": "🎿", "ua": "брати напрокат (за гроші)", "ex": "We can ___ skis for a day.", "def": "pay to use something for a short time"}, {"w": "borrow", "e": "🤲", "ua": "позичати (у когось)", "ex": "Can I ___ your racket?", "def": "take something from a person and give it back later"}, {"w": "lend", "e": "🎁", "ua": "позичати (комусь)", "ex": "I can ___ you a spare pair.", "def": "give something to a person for a short time"}, {"w": "bring", "e": "🎒", "ua": "брати з собою", "ex": "Don't forget to ___ your trainers!", "def": "take something with you to a place"}, {"w": "brand new", "e": "✨", "ua": "абсолютно новий", "ex": "My boots are ___: I bought them yesterday.", "def": "completely new, not used before"}, {"w": "worn out", "e": "👟", "ua": "зношений", "ex": "These trainers are ___. I need new ones.", "def": "old and not good any more because you used it a lot"}, {"w": "falling apart", "e": "🧩", "ua": "розвалюється", "ex": "My old bag is ___!", "def": "so old that it is breaking into pieces"}]}, {"type": "sort", "title": "In, on or at? Choose the right word for each place.", "cols": ["in the", "on the", "at the"], "items": [["pool", 0], ["court", 1], ["gym", 2], ["pitch", 1], ["studio", 0], ["stadium", 2], ["track", 1], ["sea", 0], ["sports centre", 2], ["golf course", 1], ["countryside", 0], ["hills", 0]], "html": "<div class=\"rule\"><b>IN<\/b> water, a room, a big area · <b>ON<\/b> a surface with lines · <b>AT<\/b> a building or a place as a point<\/div>"}, {"type": "gaps", "title": "A message from Olia. Choose the right word for each gap.", "bank": ["book", "lend", "brand new", "bring", "forgot", "borrow", "hire", "worn out"], "text": "Hi! Do you want to play tennis on Saturday? I can {book} a court online. Don't worry about a racket, I can {lend} you one. It isn't {brand new}, but it's OK. Oh, and {bring} your trainers! Last time you {forgot} them. If you don't have any, you can {borrow} my sister's.\nOn Sunday let's go skiing: we can {hire} skis at Protasiv Yar. My ski boots are {worn out}, so I need new ones!"}, {"type": "choose", "title": "Watch out for the traps! Choose the correct word.", "items": ["Can you [borrow|lend] me your bike?", "Can I [borrow|lend] your racket, please?", "We play tennis [in|on] the court near my flat.", "She does yoga [in|on] a small studio in Podil.", "These trainers are [falling apart|brand new]: I bought them yesterday!", "My jeans [don't fit|aren't fit] me any more."], "ans": [1, 0, 1, 0, 1, 0]}, {"type": "write", "title": "My sports bag 🎒", "short": "my sports bag", "tip": "Describe three real things you have for sport or activities. Where do you use them? What condition are they in? Did you buy, borrow or hire them?", "model": "<b>Example:<\/b> I've got a pair of running trainers. They're worn out, but I still run in them on the track near my flat. I've never hired skis: I always borrow my brother's.", "boxes": [{"label": "Thing 1", "ph": "I've got a ..."}, {"label": "Thing 2", "ph": "I've also got ..."}, {"label": "Thing 3", "ph": "And ..."}], "need": [["in / on / at the ...", "\\b(in|on|at) the\\b"], ["brand new / worn out / falling apart", "brand new|worn out|falling apart|good condition"], ["bring / borrow / hire / lend", "\\b(bring|brought|borrow|borrowed|hire|hired|lend|lent)\\b"], ["fit / too ... (U4)", "\\bfit\\b|\\btoo\\b|enough"]], "min": 35, "bonus": "🎙 <b>Bonus:<\/b> send me a voice message on Telegram about one of your things."}]};
+const HW = {"name": "Unit 5 Vocabulary 5A · Activities, gear and places", "scriptUrl": "https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec", "key": "moody-hw-2026", "tasks": [{"type": "cards", "title": "Learn the collocations. First flip the cards, then test yourself: you will write each one.", "cards": [{"w": "a fishing net", "e": "🎣", "ua": "рибальська сітка", "ex": "My grandad catches fish with ___.", "def": "you catch fish with it"}, {"w": "a football pitch", "e": "⚽", "ua": "футбольне поле", "ex": "The players are running onto ___.", "def": "the grass where people play football"}, {"w": "a walking stick", "e": "🥾", "ua": "палиця для ходьби", "ex": "Take ___: the path is very steep.", "def": "a long thin stick that helps you walk in the hills"}, {"w": "a golf course", "e": "⛳", "ua": "поле для гольфу", "ex": "There is ___ near Kyiv.", "def": "a big green area where people play golf"}, {"w": "golf clubs", "e": "🏌️", "ua": "ключки для гольфу", "ex": "I can't play today: I forgot my ___.", "def": "the long sticks you hit the ball with in golf"}, {"w": "a running track", "e": "🏃", "ua": "бігова доріжка (на стадіоні)", "ex": "I run ten laps on ___.", "def": "the round road for running"}, {"w": "a yoga studio", "e": "🧘", "ua": "студія йоги", "ex": "There is ___ in Podil.", "def": "a room or a place for yoga classes"}, {"w": "a tennis court", "e": "🎾", "ua": "тенісний корт", "ex": "We booked ___ for Saturday.", "def": "the place with lines where you play tennis"}, {"w": "football boots", "e": "👟", "ua": "футбольні бутси", "ex": "My ___ are falling apart.", "def": "special shoes for playing football"}, {"w": "a swimming cap", "e": "🏊", "ua": "шапочка для плавання", "ex": "You can't swim here without ___.", "def": "you wear it on your head in the pool"}, {"w": "a yoga mat", "e": "🧘", "ua": "килимок для йоги", "ex": "Don't forget your ___!", "def": "you do yoga on it"}, {"w": "go fishing", "e": "🐟", "ua": "ходити на рибалку", "ex": "My dad likes to ___ on Sundays.", "def": "catch fish as a hobby"}]}, {"type": "type", "title": "go, play or do? Write the right form of the verb.", "html": "<div class=\"rule\"><b>GO<\/b> + -ing (go swimming) · <b>PLAY<\/b> + a game with a ball or a partner (play golf) · <b>DO<\/b> + an activity without a ball (do yoga)<\/div>", "text": "1. My dad {goes} fishing every Sunday.\n2. Do you {do} yoga at home or in a studio?\n3. We {play} basketball after work on Fridays.\n4. I'd like to {go} skiing in the Carpathians.\n5. My son {does} karate twice a week.\n6. Have you ever {played} golf?\n7. Last summer we {went} walking in the hills.\n8. She {plays} tennis on the court near her flat."}, {"type": "type", "title": "Gear and places. Write the missing word.", "text": "1. tennis: a tennis {racket} and a tennis {court}\n2. football: football {boots} and a football {pitch}\n3. golf: golf {clubs} and a golf {course}\n4. running: running {trainers} and a running {track}\n5. swimming: a swimming {cap} and a swimming {pool}\n6. yoga: a yoga {mat} and a yoga {studio}\n7. fishing: a fishing {net} and a {lake/river}\n8. walking: a walking {stick} and the {countryside/hills}"}, {"type": "type", "title": "Dasha tells her mum about her sports week. Write in or on and the missing words.", "html": "<div class=\"rule\"><b>ON<\/b> a surface with lines: on the court, on the pitch, on the track · <b>IN<\/b> water, a room, a big area: in the pool, in the studio, in the hills<\/div>", "text": "Mum: How was your sports week?\nDasha: Great! On Monday I played tennis {on} the new tennis {court} near school, but I forgot my tennis {racket}!\nMum: Oh no! And on Wednesday?\nDasha: We had a match {on} the football {pitch}. My football {boots} are falling apart, by the way.\nMum: And the weekend?\nDasha: I'm going swimming {in} the {pool} with Olia. Can you buy me a swimming {cap}?"}, {"type": "write", "title": "My sports week ✍️", "short": "my sports week + riddle", "tip": "Write about your real (or dream) sports week: what you do, where you do it and what gear you need. Then write one riddle: describe a sport without its name.", "model": "<b>Example:<\/b> On Tuesdays I do yoga in a small yoga studio near my flat. I take my own yoga mat. On Saturday I might go swimming in the pool, but I need a new swimming cap!", "boxes": [{"label": "My sports week (5-6 sentences)", "ph": "On ... I go / play / do ..."}, {"label": "My riddle", "ph": "You need ... You do it in / on ... What is it?"}], "need": [["go / play / do + activity", "\\b(go|goes|went|play|plays|played|do|does|did) (swimming|running|fishing|walking|skiing|golf|tennis|football|basketball|yoga|karate|pilates)"], ["gear: racket / boots / mat ...", "racket|boots|clubs|trainers|cap|mat|net|stick"], ["place: court / pitch / pool ...", "court|pitch|course|track|pool|studio|lake|countryside|hills"], ["on the / in the ...", "\\b(on|in) the (court|pitch|course|track|pool|studio|lake|countryside|hills|sea|river)"]], "min": 45, "bonus": "🎙 <b>Bonus:<\/b> send me your riddle as a voice message on Telegram. Can I guess it?"}]};
 /* ===== generic homework engine (Unit 5 Outcomes A2/B1) ===== */
 const done = {}, scores = {}, notes = {};
 let sent = false;
@@ -295,6 +297,19 @@ R.write = function(id, t){
     notes[id]=id.toUpperCase()+' ('+t.short+')\n'+t.boxes.map((b,i)=>b.label+': '+txt[i]).join('\n')+(miss.length?'\nNot found: '+miss.join(', '):'');
     if(window.HWR) HWR.snap(id);
     fb(id+'_fb', miss.length?'Saved! Tip: try to add the grey ones too, then save again.':'Saved! Everything is there 🎉', miss.length?'warn':'good'); markDone(id); };
+};
+
+/* type: {type:'type', text:'... {ans/alt} ...'} -> typed gaps inside the text */
+R.type = function(id, t){
+  const G=[]; let k=0;
+  const html=esc(t.text).replace(/\{(.+?)\}/g,(m0,w)=>{ const alts=w.split('/'); G.push(alts); const i=k++;
+    const sz=Math.max(6,Math.max(...alts.map(a=>a.length))+2);
+    return '<input class="gapin" id="'+id+'_g'+i+'" size="'+sz+'" autocomplete="off" autocapitalize="off" spellcheck="false">'; });
+  $(id+'_b').innerHTML='<div class="para">'+html.replace(/\n/g,'<br>')+'</div>';
+  $(id+'_c').onclick=()=>{ const v=G.map((_,i)=>$(id+'_g'+i).value); if(v.some(x=>!x.trim())) return fb(id+'_fb','Write a word in every gap.','warn');
+    let s=0; const wrong=[]; v.forEach((x,i)=>{ const g=G[i].map(norm).includes(norm(x)); ok($(id+'_g'+i),g); if(g)s++; else wrong.push(x); });
+    if(!notes[id] && wrong.length) notes[id]=id.toUpperCase()+' first-try mistakes: '+wrong.join(', ');
+    const [msg,c]=score(id,s,G.length); fb(id+'_fb',msg,c); markDone(id); };
 };
 
 /* ---------- page ---------- */
