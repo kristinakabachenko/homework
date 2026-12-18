@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Grammar 5A · Plans and arrangements · Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2fd;--card:#fff;--ink:#1f2328;--muted:#5f6670;--brand:#6631d7;--brand2:#4f22b0;--gold:#dedaff;--sun:#ffc23d;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--line:#e2ddfa;--soft:#ece8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+.hero{background:linear-gradient(135deg,#8f7fee 0%,#6631d7 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px;position:relative;overflow:hidden}
+.hero:after{content:"\1F4C5";position:absolute;right:14px;top:-6px;font-size:120px;line-height:1;opacity:.22}
+.hero small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;margin:6px 0}
+.hero p{margin:0;opacity:.95}
+.goal{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 18px;margin:18px 0}
+.goal b{font-family:'Baloo 2',sans-serif;font-size:19px}
+.goal p{margin:4px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
+.track{height:12px;background:#dcd6f6;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.bar span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:22px;transition:border-color .3s}
+.card.done{border-color:#9fe0b8}
+.head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;display:grid;place-items:center}
+.card.done .num{background:var(--ok)}
+.head h2{font-size:18px;margin:4px 0 0;line-height:1.35}
+.tip{font-size:15px;color:var(--muted);margin:0 0 12px}
+.name,.inp{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px;background:#fff;color:var(--ink)}
+.name:focus,.inp:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+.btn{font:inherit;font-weight:800;font-size:17px;background:var(--sun);color:var(--ink);border:none;border-radius:14px;padding:11px 24px;cursor:pointer;margin-top:14px}
+.btn.big{background:var(--brand);color:#fff;width:100%;padding:15px;font-size:19px}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{font-weight:800;margin-top:10px;min-height:1px}
+.fb.good{color:var(--ok)}.fb.warn{color:#b45309}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{color:var(--bad)!important;border-color:var(--bad)!important;background:var(--badbg)!important}
+.rule{background:var(--soft);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:16px}
+.rule b{color:var(--brand)}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.modes button{flex:1;font:inherit;font-weight:800;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;color:var(--muted)}
+.modes button.on{border-color:var(--brand);color:var(--brand);background:var(--soft)}
+.flip{perspective:1200px;height:250px;cursor:pointer;margin-bottom:12px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.turned .flip-in{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.front{background:var(--soft);border:1.5px solid var(--gold)}
+.front .em{font-size:44px;line-height:1}
+.front .w{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;color:var(--brand);margin-top:6px}
+.front .hint{font-size:14px;color:var(--muted);margin-top:8px}
+.back{background:#fff;border:1.5px solid var(--brand);transform:rotateY(180deg)}
+.back .ua{font-weight:800;font-size:22px;color:var(--brand)}
+.back .def{margin:6px 0}
+.back .ex{font-style:italic;color:var(--muted)}
+.decks{display:flex;gap:8px}.decks .btn{flex:1;margin-top:0}
+.btn.again{background:var(--badbg);color:var(--bad)}.btn.know{background:var(--okbg);color:var(--ok)}
+.stat{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;background:#e8e4da}.dots i.y{background:var(--ok)}
+.typebox{display:flex;gap:8px}.typebox .inp{margin-top:0}.typebox .btn{margin-top:0;flex:none}
+.sort{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sort p{margin:0;flex:1;min-width:160px;font-weight:700;border-radius:8px;padding:2px 8px}
+.tog{display:flex;gap:5px;flex-wrap:wrap}
+.tog button{font:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;cursor:pointer;color:var(--muted)}
+.tog button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.items{padding-left:22px;margin:0}.items li{margin:0 0 14px;line-height:2}
+.pills{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pill{font:inherit;font-weight:700;border:1.5px solid var(--gold);background:#fff;border-radius:99px;padding:2px 12px;cursor:pointer;color:var(--ink)}
+.pill.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.slash{color:var(--muted)}
+.bankline{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.bankline span{font-weight:700;font-size:14px;background:var(--soft);color:var(--brand);border-radius:99px;padding:4px 12px}
+.para{background:#fffdf8;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;line-height:2.3}
+.para select,.row select{font:inherit;font-weight:800;color:var(--brand);border:none;border-bottom:2px dashed var(--brand);background:transparent;padding:0 2px;border-radius:6px 6px 0 0;cursor:pointer;max-width:100%}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row p{margin:0;flex:1;min-width:180px;font-weight:700}
+.row select{border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;min-width:200px}
+.ord{padding:10px 0;border-bottom:1px solid var(--line)}
+.ctx{font-size:14px;color:var(--muted);margin-bottom:4px}
+.built{min-height:44px;border:1.5px dashed var(--gold);border-radius:14px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.built .ph{color:var(--muted);font-size:14px}
+.poolw{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-weight:700;border:1.5px solid var(--gold);background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer}
+.chip.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.mcq{padding:8px 0 12px;border-bottom:1px solid var(--line)}.mcq p{margin:0 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt.on{border-color:var(--brand);background:var(--soft)}
+.qa{margin-bottom:14px}.wrong{color:var(--bad);font-weight:700}
+.text{background:#fffdf8;border:1.5px solid var(--line);border-radius:18px;padding:6px 18px;margin-bottom:14px}
+.text p{margin:12px 0}
+.player{margin-bottom:14px}.player iframe{width:100%;height:100px;border:0;border-radius:12px;background:#fff}
+.player a{font-size:14px;color:var(--brand);font-weight:700}
+.recipe{background:var(--soft);border-radius:18px;padding:12px 16px;margin-bottom:10px;font-size:15px}
+.lbl{font-weight:800;font-size:15px;margin-top:14px;display:block}
+textarea{font:inherit;width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;margin-top:6px}
+.need{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.need li{font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.need li.y{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.bonus{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px;margin-top:14px}
+.final{text-align:center}.final h2{font-family:'Baloo 2',sans-serif;font-size:26px;margin:0 0 4px}
+.checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e8e4da;color:var(--muted);font-weight:800;display:grid;place-items:center}
+.checklist i.y{background:var(--ok);color:#fff}
+</style>
+<script src="assets/hw-report.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <small>Unit 5 · Relax · Grammar homework</small>
+  <h1>Definitely, maybe</h1>
+  <p>Present continuous · going to · thinking of + -ing · might</p>
+</header>
+<div class="goal"><b>Your goal</b><p>Talk about your plans and show how sure you are.</p></div>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext"></span></div>
+<div class="card" id="nameCard"><b>Your name</b><input class="name" id="student" placeholder="Type your name"></div>
+<div id="tasks"></div>
+<section class="card final">
+  <h2>Finished?</h2>
+  <p style="margin:0;color:var(--muted)">Complete all 5 tasks, then send your homework to your teacher.</p>
+  <div class="checklist" id="cl"></div>
+  <button class="btn big" id="sendBtn" onclick="send()" disabled>Send to my teacher</button>
+  <div class="fb" id="fbS"></div>
+</section>
+</div>
+<script>
+const HW = {"name": "Unit 5 Grammar 5A · Plans and arrangements", "scriptUrl": "https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec", "key": "moody-hw-2026", "tasks": [{"type": "match", "title": "Match each form with its meaning.", "html": "<div class=\"rule\"><b>I'm meeting<\/b> Olha at 7. · <b>I'm going to<\/b> stay in. · We're <b>thinking of going<\/b> to Bukovel. · I <b>might go<\/b> running.<\/div>", "left": ["present continuous: I'm meeting ...", "be going to: I'm going to ...", "be thinking of + -ing: I'm thinking of going ...", "might + verb: I might go ..."], "right": ["It's arranged with other people (time, place).", "It's my decision, my plan.", "It's an idea. I haven't decided yet.", "Maybe. It's possible, 50/50."], "ans": [0, 1, 2, 3]}, {"type": "choose", "title": "Read the situation. Choose the better form.", "items": ["I've booked a table. We [are having|might have] dinner at 8.", "I'm not sure yet. I [am going to|might] stay at home tonight.", "I've decided! I ['m going to|might] learn to ski this winter.", "We haven't decided, but we're thinking of [to go|going] to Lviv.", "My cousin [is coming|might come] on Friday. Her train arrives at 6.", "It might [to rain|rain] tomorrow.", "Are you thinking [of|to] buying a new bike?", "Olha [meets|is meeting] me at the cinema at 7 tonight."], "ans": [0, 1, 0, 1, 0, 1, 0, 1]}, {"type": "order", "title": "Make questions about plans. Tap the words in the right order.", "items": [{"ctx": "We're having a picnic on Sunday.", "words": ["Who", "else", "is", "going?"], "ans": "Who else is going?"}, {"ctx": "My friend Jane is coming to visit.", "words": ["How long", "is", "she", "going to", "stay?"], "ans": "How long is she going to stay?"}, {"ctx": "I might go for a walk later.", "words": ["Where", "are", "you", "thinking of", "going?"], "ans": "Where are you thinking of going?"}, {"ctx": "I might go for a walk later.", "words": ["Are", "you", "going", "on", "your own?"], "ans": "Are you going on your own?"}, {"ctx": "I might watch a football match on Saturday.", "words": ["When", "are", "you", "thinking of", "getting", "the tickets?"], "ans": "When are you thinking of getting the tickets?"}]}, {"type": "fix", "title": "Fix the mistakes. Write each sentence correctly.", "tip": "thinking OF + -ing; might + verb (no to, no -ing); be + going to.", "items": [{"wrong": "I'm thinking to go to the gym.", "ans": ["I'm thinking of going to the gym.", "I am thinking of going to the gym."]}, {"wrong": "I might to visit my parents.", "ans": ["I might visit my parents."]}, {"wrong": "We going to watch a film tonight.", "ans": ["We're going to watch a film tonight.", "We are going to watch a film tonight."]}, {"wrong": "She might going running.", "ans": ["She might go running."]}, {"wrong": "Where are you thinking of go?", "ans": ["Where are you thinking of going?"]}]}, {"type": "write", "title": "My real week 📅", "short": "my real week", "tip": "Write 5 sentences about your next week: something arranged, a plan, an idea and a maybe. Use every form at least once.", "boxes": [{"label": "Next week", "ph": "On Tuesday I'm meeting ..."}], "need": [["I'm ...-ing (arranged)", "\\b(i'm|i am|we're|we are|she's|he's) (?!going to)\\w+ing\\b"], ["going to", "going to \\w+"], ["thinking of + -ing", "thinking of \\w+ing"], ["might + verb", "\\bmight (not )?\\w+"]], "min": 30, "bonus": "🎙 <b>Bonus:<\/b> ask me two questions about MY plans on Telegram (Who else is going? Where are you thinking of ...?)."}]};
+/* ===== generic homework engine (Unit 5 Outcomes A2/B1) ===== */
+const done = {}, scores = {}, notes = {};
+let sent = false;
+function $(id){ return document.getElementById(id); }
+function norm(v){ return String(v||'').toLowerCase().replace(/[’`‘]/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim(); }
+function words(v){ return norm(v).split(' ').filter(Boolean).length; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+function fb(id, text, cls){ const el=$(id); el.textContent=text; el.className='fb '+(cls||''); }
+function markDone(id){ done[id]=true; $(id).classList.add('done'); progress(); }
+function progress(){
+  const keys=Object.keys(done), n=keys.filter(k=>done[k]).length;
+  $('fill').style.width=(n/keys.length*100)+'%';
+  $('ptext').textContent=n+' of '+keys.length+' tasks done';
+  $('cl').innerHTML=keys.map((k,i)=>'<i class="'+(done[k]?'y':'')+'">'+(i+1)+'</i>').join('');
+  $('sendBtn').disabled = n<keys.length || sent;
+}
+function score(id, s, max){
+  const first=!scores[id]; if(first){ scores[id]={s,max}; if(window.HWR) HWR.snap(id); }
+  const msg = s===max ? 'Perfect! '+s+'/'+max+(first?'':' (first score '+scores[id].s+'/'+max+' saved)')
+    : (first?'Score saved: '+s+'/'+max+'.':'Your first score ('+scores[id].s+'/'+max+') is already saved.')+' Fix the red ones and check again.';
+  return [msg, s===max?'good':'warn'];
+}
+function ok(el, good){ el.classList.remove('ok','bad'); el.classList.add(good?'ok':'bad'); }
+
+/* ---------- builders ---------- */
+const R = {};
+
+/* flashcards: {type:'cards', cards:[{w,e,ua,def,ex}]}  ex uses ___ */
+R.cards = function(id, t){
+  const C=t.cards, N=C.length;
+  const box=$(id+'_b');
+  box.innerHTML='<div class="modes"><button id="'+id+'_mL" class="on">1 · Learn</button><button id="'+id+'_mT">2 · Test yourself</button></div>'+
+   '<div id="'+id+'_L"><div class="stat"><span id="'+id+'_lc"></span><span>tap the card to flip</span></div>'+
+   '<div class="flip" id="'+id+'_f"><div class="flip-in"><div class="side front"><div class="em" id="'+id+'_fe"></div><div class="w" id="'+id+'_fw"></div><div class="hint">What does it mean?</div></div>'+
+   '<div class="side back"><div class="ua" id="'+id+'_bu"></div><div class="def" id="'+id+'_bd"></div><div class="ex" id="'+id+'_bx"></div></div></div></div>'+
+   '<div class="decks"><button class="btn again" id="'+id+'_ag">↻ Again</button><button class="btn know" id="'+id+'_kn">✓ I know it</button></div><div class="dots" id="'+id+'_dots"></div></div>'+
+   '<div id="'+id+'_T" style="display:none"><div class="stat"><span id="'+id+'_tc"></span><span id="'+id+'_ts"></span></div>'+
+   '<div class="side front" style="position:relative;height:auto;min-height:140px;margin-bottom:12px"><div id="'+id+'_tu" style="font-weight:800;font-size:22px;color:var(--brand)"></div><div id="'+id+'_tx" style="margin-top:8px;font-style:italic"></div></div>'+
+   '<div class="typebox"><input class="inp" id="'+id+'_in" placeholder="Type the word or phrase" autocomplete="off" autocapitalize="off"><button class="btn" id="'+id+'_ck">Check</button></div><div class="fb" id="'+id+'_ft"></div></div>';
+  const fill=c=>c.ex.replace('___',c.w);
+  let q=C.map((_,i)=>i), known=new Set(), rep=0;
+  function show(){
+    $(id+'_f').classList.remove('turned');
+    if(!q.length){ $(id+'_lc').textContent='All '+N+' learned! Now test yourself →'; $(id+'_fw').textContent='Bravo!'; $(id+'_fe').textContent='🎉'; return; }
+    const c=C[q[0]];
+    setTimeout(()=>{ $(id+'_fe').textContent=c.e; $(id+'_fw').textContent=c.w; $(id+'_bu').textContent=c.ua; $(id+'_bd').textContent=c.def; $(id+'_bx').textContent=fill(c); },150);
+    $(id+'_lc').textContent=known.size+' / '+N+' learned';
+    $(id+'_dots').innerHTML=C.map((_,i)=>'<i class="'+(known.has(i)?'y':'')+'"></i>').join('');
+  }
+  function rate(k){ if(!q.length) return; const i=q.shift(); if(k) known.add(i); else { rep++; q.splice(Math.min(3,q.length),0,i); } show(); if(!q.length){ setTimeout(()=>mode('test'),700);} }
+  function mode(m){ $(id+'_mL').classList.toggle('on',m==='learn'); $(id+'_mT').classList.toggle('on',m==='test'); $(id+'_L').style.display=m==='learn'?'block':'none'; $(id+'_T').style.display=m==='test'?'block':'none'; if(m==='test') showT(); }
+  let ord=shuffle(C.map((_,i)=>i)), p=0, first=0, tried=false, wrong=[];
+  function showT(){
+    if(p>=ord.length){ $(id+'_tu').textContent='Done! 🎉'; $(id+'_tx').textContent=''; return; }
+    const c=C[ord[p]]; $(id+'_tu').textContent=c.ua; $(id+'_tx').textContent=c.ex;
+    $(id+'_tc').textContent=(p+1)+' / '+N; $(id+'_ts').textContent='first try: '+first; $(id+'_in').value=''; $(id+'_in').classList.remove('ok','bad'); fb(id+'_ft','');
+  }
+  function check(){
+    if(p>=ord.length) return; const c=C[ord[p]], v=norm($(id+'_in').value); if(!v) return;
+    const acc=[norm(c.w)].concat((c.alt||[]).map(norm));
+    if(acc.includes(v)){ $(id+'_in').classList.add('ok'); if(!tried) first++; else wrong.push(c.w); fb(id+'_ft','Yes! '+fill(c),'good'); tried=false; p++;
+      setTimeout(()=>{ showT(); if(p>=ord.length) fin(); },1200); }
+    else { $(id+'_in').classList.add('bad'); tried=true; fb(id+'_ft','Not quite. It starts with "'+c.w.slice(0,3)+'…". Try again!','warn'); }
+  }
+  function fin(){ scores[id]={s:first,max:N}; if(window.HWR) HWR.snap(id);
+    notes[id]=id.toUpperCase()+' (flashcards): '+rep+' cards repeated. Test first try: '+first+'/'+N+(wrong.length?'. Difficult: '+wrong.join(', '):'');
+    fb(id+'_fb','Great! Test score (first try): '+first+'/'+N+'.', first===N?'good':'warn'); markDone(id); }
+  $(id+'_f').onclick=()=>$(id+'_f').classList.toggle('turned');
+  $(id+'_ag').onclick=()=>rate(false); $(id+'_kn').onclick=()=>rate(true);
+  $(id+'_mL').onclick=()=>mode('learn'); $(id+'_mT').onclick=()=>mode('test');
+  $(id+'_ck').onclick=check; $(id+'_in').addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+  show();
+};
+
+/* sort: {type:'sort', cols:[...], items:[[text, colIndex], ...]} */
+R.sort = function(id, t){
+  const ord=shuffle(t.items.map((_,i)=>i)), a=t.items.map(()=>null), m=t.items.map(()=> '');
+  function r(){ $(id+'_b').innerHTML=ord.map(i=>'<div class="sort"><p class="'+m[i]+'">'+esc(t.items[i][0])+'</p><div class="tog">'+
+    t.cols.map((c,k)=>'<button class="'+(a[i]===k?'on':'')+'" data-i="'+i+'" data-k="'+k+'">'+esc(c)+'</button>').join('')+'</div></div>').join('');
+    $(id+'_b').querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{ a[b.dataset.i]=+b.dataset.k; m[b.dataset.i]=''; r(); }); }
+  r();
+  $(id+'_c').onclick=()=>{ if(a.some(x=>x===null)) return fb(id+'_fb','Choose an answer for every line first.','warn');
+    let s=0; a.forEach((x,i)=>{ const g=x===t.items[i][1]; m[i]=g?'ok':'bad'; if(g)s++; }); r();
+    const [msg,c]=score(id,s,t.items.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* choose: {type:'choose', items:['text [a|b] text', ...], ans:[index,...]} */
+R.choose = function(id, t){
+  const pick=t.items.map(()=>null), mk=t.items.map(()=> '');
+  function r(){ $(id+'_b').innerHTML='<ol class="items">'+t.items.map((s,i)=>'<li>'+esc(s).replace(/\[(.+?)\]/,(m0,g)=>'<span class="pills">'+
+      g.split('|').map((o,k)=>'<button class="pill '+(pick[i]===k?'on '+mk[i]:'')+'" data-i="'+i+'" data-k="'+k+'">'+o+'</button>').join('<span class="slash">/</span>')+'</span>')+'</li>').join('')+'</ol>';
+    $(id+'_b').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{ pick[b.dataset.i]=+b.dataset.k; mk[b.dataset.i]=''; r(); }); }
+  r();
+  $(id+'_c').onclick=()=>{ if(pick.some(x=>x===null)) return fb(id+'_fb','Choose an option in every sentence.','warn');
+    let s=0; pick.forEach((x,i)=>{ const g=x===t.ans[i]; mk[i]=g?'ok':'bad'; if(g)s++; }); r();
+    const [msg,c]=score(id,s,t.items.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* gaps: {type:'gaps', bank:[...], text:'... {answer} ...'} -> dropdowns */
+R.gaps = function(id, t){
+  const G=[]; let k=0;
+  const html=esc(t.text).replace(/\{(.+?)\}/g,(m0,w)=>{ G.push(w); const i=k++; return '<select id="'+id+'_s'+i+'"><option value="">……</option>'+t.bank.map(b=>'<option>'+esc(b)+'</option>').join('')+'</select>'; });
+  $(id+'_b').innerHTML='<div class="bankline">'+t.bank.map(b=>'<span>'+esc(b)+'</span>').join('')+'</div><div class="para">'+html.replace(/\n/g,'<br>')+'</div>';
+  $(id+'_c').onclick=()=>{ const v=G.map((_,i)=>$(id+'_s'+i).value); if(v.some(x=>!x)) return fb(id+'_fb','Choose a word for every gap.','warn');
+    let s=0; v.forEach((x,i)=>{ const g=x===G[i]; ok($(id+'_s'+i),g); if(g)s++; });
+    const [msg,c]=score(id,s,G.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* order: {type:'order', items:[{ctx?, words:[...], ans:'...'}]} tap words to build */
+R.order = function(id, t){
+  const st=t.items.map(it=>({pool:shuffle(it.words.map((w,i)=>i)), built:[], mk:''}));
+  function r(){ $(id+'_b').innerHTML=t.items.map((it,n)=>{ const s=st[n];
+    return '<div class="ord">'+(it.ctx?'<div class="ctx">'+esc(it.ctx)+'</div>':'')+'<div class="built '+s.mk+'"><b>'+(n+1)+'.</b> '+(s.built.length?s.built.map((w,j)=>'<button class="chip on" data-n="'+n+'" data-j="'+j+'">'+esc(it.words[w])+'</button>').join(''):'<span class="ph">Tap the words below</span>')+'</div>'+
+      '<div class="poolw">'+s.pool.filter(w=>!s.built.includes(w)).map(w=>'<button class="chip" data-n="'+n+'" data-w="'+w+'">'+esc(it.words[w])+'</button>').join('')+'</div></div>'; }).join('');
+    $(id+'_b').querySelectorAll('.poolw .chip').forEach(b=>b.onclick=()=>{ const s=st[b.dataset.n]; s.built.push(+b.dataset.w); s.mk=''; r(); });
+    $(id+'_b').querySelectorAll('.built .chip').forEach(b=>b.onclick=()=>{ const s=st[b.dataset.n]; s.built.splice(+b.dataset.j,1); s.mk=''; r(); }); }
+  r();
+  $(id+'_c').onclick=()=>{ if(st.some((s,n)=>s.built.length<t.items[n].words.length)) return fb(id+'_fb','Use all the words in every sentence.','warn');
+    let s=0; st.forEach((x,n)=>{ const g=norm(x.built.map(w=>t.items[n].words[w]).join(' '))===norm(t.items[n].ans); x.mk=g?'ok':'bad'; if(g)s++; }); r();
+    const [msg,c]=score(id,s,t.items.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* tf / mcq: {type:'mcq', items:[{q, opts:[...], a:index}]} */
+R.mcq = function(id, t){
+  const pick=t.items.map(()=>null), mk=t.items.map(()=> '');
+  function r(){ $(id+'_b').innerHTML=t.items.map((it,i)=>'<div class="mcq"><p><b>'+(i+1)+'.</b> '+esc(it.q)+'</p><div class="opts">'+
+    it.opts.map((o,k)=>'<button class="opt '+(pick[i]===k?'on '+mk[i]:'')+'" data-i="'+i+'" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div></div>').join('');
+    $(id+'_b').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ pick[b.dataset.i]=+b.dataset.k; mk[b.dataset.i]=''; r(); }); }
+  r();
+  $(id+'_c').onclick=()=>{ if(pick.some(x=>x===null)) return fb(id+'_fb','Answer every question first.','warn');
+    let s=0; pick.forEach((x,i)=>{ const g=x===t.items[i].a; mk[i]=g?'ok':'bad'; if(g)s++; }); r();
+    const [msg,c]=score(id,s,t.items.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* match: {type:'match', left:[...], right:[...], ans:[rightIndex per left]} */
+R.match = function(id, t){
+  $(id+'_b').innerHTML=t.left.map((l,i)=>'<div class="row"><p>'+esc(l)+'</p><select id="'+id+'_m'+i+'"><option value="">–</option>'+
+    t.right.map((r,k)=>'<option value="'+k+'">'+esc(r)+'</option>').join('')+'</select></div>').join('');
+  $(id+'_c').onclick=()=>{ const v=t.left.map((_,i)=>$(id+'_m'+i).value); if(v.some(x=>x==='')) return fb(id+'_fb','Choose an answer for every line.','warn');
+    let s=0; v.forEach((x,i)=>{ const g=+x===t.ans[i]; ok($(id+'_m'+i),g); if(g)s++; });
+    const [msg,c]=score(id,s,t.left.length); fb(id+'_fb',msg,c); markDone(id); };
+};
+
+/* fix: {type:'fix', items:[{wrong, ans:[...accepted]}]} */
+R.fix = function(id, t){
+  $(id+'_b').innerHTML=t.items.map((it,i)=>'<div class="qa"><div class="wrong">✗ '+esc(it.wrong)+'</div><input class="inp" id="'+id+'_x'+i+'" placeholder="Write the correct sentence" autocomplete="off"></div>').join('');
+  $(id+'_c').onclick=()=>{ const v=t.items.map((_,i)=>$(id+'_x'+i).value); if(v.some(x=>!x.trim())) return fb(id+'_fb','Write every sentence first.','warn');
+    let s=0; v.forEach((x,i)=>{ const g=t.items[i].ans.map(norm).includes(norm(x)); ok($(id+'_x'+i),g); if(g)s++; });
+    const [msg,c]=score(id,s,t.items.length); fb(id+'_fb',msg+(s<t.items.length?' Tip: '+t.tip:''),c); markDone(id); };
+};
+
+/* write: {type:'write', boxes:[{label, ph}], need:[[label, regex]], min:words, tip} */
+R.write = function(id, t){
+  $(id+'_b').innerHTML=(t.model?'<div class="recipe">'+t.model+'</div>':'')+t.boxes.map((b,i)=>'<label class="lbl">'+esc(b.label)+'</label><textarea id="'+id+'_w'+i+'" placeholder="'+esc(b.ph||'')+'"></textarea>').join('')+
+    '<ul class="need" id="'+id+'_need"></ul>'+(t.bonus?'<div class="bonus">'+t.bonus+'</div>':'');
+  const live=()=>{ const all=norm(t.boxes.map((_,i)=>$(id+'_w'+i).value).join(' '));
+    $(id+'_need').innerHTML=t.need.map(n=>'<li class="'+(new RegExp(n[1],'i').test(all)?'y':'')+'">'+esc(n[0])+'</li>').join(''); };
+  t.boxes.forEach((_,i)=>$(id+'_w'+i).addEventListener('input',live)); live();
+  $(id+'_c').textContent='Save my answer';
+  $(id+'_c').onclick=()=>{ const txt=t.boxes.map((_,i)=>$(id+'_w'+i).value.trim()); const all=txt.join(' ');
+    if(words(all)<t.min) return fb(id+'_fb','A bit more, please: write at least '+t.min+' words.','warn');
+    const miss=t.need.filter(n=>!new RegExp(n[1],'i').test(norm(all))).map(n=>n[0]);
+    notes[id]=id.toUpperCase()+' ('+t.short+')\n'+t.boxes.map((b,i)=>b.label+': '+txt[i]).join('\n')+(miss.length?'\nNot found: '+miss.join(', '):'');
+    if(window.HWR) HWR.snap(id);
+    fb(id+'_fb', miss.length?'Saved! Tip: try to add the grey ones too, then save again.':'Saved! Everything is there 🎉', miss.length?'warn':'good'); markDone(id); };
+};
+
+/* ---------- page ---------- */
+function build(){
+  const wrap=$('tasks');
+  HW.tasks.forEach((t,i)=>{ const id='ex'+(i+1); done[id]=false;
+    const sec=document.createElement('section'); sec.className='card'; sec.id=id;
+    sec.innerHTML='<div class="head"><div class="num">'+(i+1)+'</div><h2>'+t.title+'</h2></div>'+(t.tip?'<p class="tip">'+t.tip+'</p>':'')+
+      (t.audio?'<div class="player"><iframe src="https://drive.google.com/file/d/'+t.audio+'/preview" allow="autoplay"></iframe><a href="https://drive.google.com/file/d/'+t.audio+'/view" target="_blank" rel="noopener">Audio not playing? Open it here</a></div>':'')+
+      (t.html||'')+'<div id="'+id+'_b"></div>'+(t.type!=='cards'?'<button class="btn" id="'+id+'_c">Check</button>':'')+'<div class="fb" id="'+id+'_fb"></div>';
+    wrap.appendChild(sec); R[t.type](id,t); });
+  const fromLink=new URLSearchParams(location.search).get('s');
+  if(fromLink){ $('student').value=fromLink; $('nameCard').style.display='none'; }
+  progress();
+}
+function send(){
+  const student=$('student').value.trim();
+  if(!student){ $('nameCard').style.display='block'; $('student').focus(); return fb('fbS','Please type your name at the top first.','warn'); }
+  let s=0,max=0; const parts=[];
+  Object.keys(scores).forEach(k=>{ s+=scores[k].s; max+=scores[k].max; parts.push('Ex'+k.slice(2)+' '+scores[k].s+'/'+scores[k].max); });
+  const open=Object.keys(notes).map(k=>notes[k]).join('\n\n');
+  const btn=$('sendBtn'); btn.disabled=true; fb('fbS','Sending...','');
+  fetch(HW.scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({key:HW.key,homework:HW.name,student,score:s,max,breakdown:parts.join(' · '),open,page:location.href.split('?')[0]})})
+  .then(()=>{ sent=true; fb('fbS','Sent! Your score: '+s+'/'+max+'. Well done! 🎉','good'); btn.textContent='Sent ✓'; })
+  .catch(()=>{ btn.disabled=false; fb('fbS','Not sent. Check your internet and try again.','warn'); });
+}
+build();
+
+</script>
+</body>
+</html>
