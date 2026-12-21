@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.6 The art heist files · Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#22263a;--muted:#6b7286;--brand:#2f6f73;--brand2:#7c3aed;--sun:#f59e0b;--ok:#16a34a;--okbg:#e7f8ee;--bad:#e5484d;--badbg:#fdecec;--line:#dfe7e3;--soft:#e8f1ef;--trk:#d7e3df;
+  --hl-key:#ffe680;--hl-ev:#bfe3a8;--hl-unk:#f7c3c9;--pane:min(540px,44vw)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;transition:padding-right .3s}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 110px}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:0 0 28px 28px;padding:30px 22px 26px;margin:0 -16px;position:relative;overflow:hidden}
+.hero:after{content:"\1F5BC\FE0F";position:absolute;right:14px;top:-4px;font-size:120px;line-height:1;opacity:.2}
+.hero small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:'Baloo 2',sans-serif;font-size:34px;line-height:1.1;margin:6px 0;position:relative}
+.hero p{margin:0;opacity:.95;position:relative}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-bottom:6px}
+.prog{display:flex;gap:10px;align-items:center}
+.track{flex:1;height:12px;background:var(--trk);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.bar span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:border-color .3s}
+.card.done{border-color:#9fe0b8}
+.head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;display:grid;place-items:center}
+.card.done .num{background:var(--ok)}
+.head h2{font-size:18px;margin:4px 0 0;line-height:1.35}
+.stage{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand2);background:#f1ebfe;border-radius:99px;padding:2px 10px;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+.name{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:6px}
+textarea{font:inherit;width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;margin-top:6px}
+textarea:focus,.name:focus,.gap:focus{outline:none;border-color:var(--brand)}
+.btn{font:inherit;font-weight:800;font-size:17px;background:var(--sun);color:#22263a;border:none;border-radius:14px;padding:11px 22px;cursor:pointer;margin-top:8px}
+.btn.big{background:var(--brand);color:#fff;width:100%;padding:15px;font-size:19px}
+.btn.ghost{background:var(--soft);color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{font-weight:800;margin-top:10px}
+.fb.good{color:var(--ok)}.fb.warn{color:#c2410c}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{color:var(--bad)!important;border-color:var(--bad)!important;background:var(--badbg)!important}
+ol.items{margin:0;padding-left:22px}
+ol.items li{margin:0 0 14px;padding-left:4px}
+.gap{font:inherit;font-weight:800;color:var(--brand);width:150px;max-width:100%;border:none;border-bottom:2px dashed var(--brand);background:transparent;padding:0 4px;border-radius:6px 6px 0 0}
+.akey{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.lnk{background:none;border:none;color:var(--brand2);font:inherit;font-size:14px;font-weight:800;cursor:pointer;padding:0;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:12px;background:var(--soft);border-radius:14px}
+.chip{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid #bcd6d2;color:var(--brand);border-radius:99px;padding:5px 13px;cursor:pointer}
+.chip.sel{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.chip.used{opacity:.28;cursor:default}
+.slot{display:inline-block;min-width:130px;border-bottom:2px dashed var(--brand);color:var(--brand);font-weight:800;text-align:center;padding:0 6px;cursor:pointer;border-radius:6px 6px 0 0}
+.slot.active{background:#fff6dc;border-bottom-color:var(--sun)}
+.qrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow p{margin:0 0 6px;font-weight:700}
+.qrow input{font:inherit;width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.abc{display:flex;gap:6px;flex-wrap:wrap}
+.abc button{font:inherit;font-weight:800;width:44px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.abc button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.abc button.on.ok{color:#fff!important;background:var(--ok)!important}
+.abc button.lnk{width:auto;height:auto;border:none;background:none;color:var(--brand2);font-size:14px;align-self:center}
+.abc button.on.bad{color:#fff!important;background:var(--bad)!important}
+.player{background:linear-gradient(135deg,#22263a,#2f4d6b);color:#fff;border-radius:20px;padding:16px;margin-bottom:18px}
+.player b{font-family:'Baloo 2',sans-serif;font-size:19px}
+.player p{margin:4px 0 10px;font-size:15px;opacity:.85}
+.player audio{width:100%}
+/* note card that opens the text */
+.note{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fffdf5;border:2px solid #f2e3b3;border-radius:20px;padding:16px 18px;margin-bottom:18px;cursor:pointer;box-shadow:0 8px 20px -16px rgba(0,0,0,.5)}
+.note .ic{flex:none;width:52px;height:52px;border-radius:14px;background:#fff1c7;display:grid;place-items:center;font-size:28px}
+.note b{font-family:'Baloo 2',sans-serif;font-size:20px;display:block;line-height:1.15}
+.note span{font-size:14px;color:var(--muted)}
+.note i{font-style:normal;margin-left:auto;font-weight:800;color:var(--brand);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:14px}
+.mk{padding:0 7px;border-radius:4px;font-weight:700}
+.mk.key{background:var(--hl-key)}.mk.ev{background:var(--hl-ev)}.mk.unk{background:var(--hl-unk)}
+.strategy{background:#fff8e6;border:2px dashed var(--sun);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+.strategy b{font-family:'Baloo 2',sans-serif;font-size:19px}
+.paint{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.frame{border:8px solid #c9a35b;border-radius:6px;background:#2b2a3a;color:#fff;padding:14px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 3px #8a6a2b}
+.frame em{font-style:normal;font-size:36px}
+.frame p{margin:0;font-size:14px;opacity:.9}
+.frame label{font-size:12px;font-weight:800;letter-spacing:.06em;opacity:.7}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:76px;cursor:pointer;background:#fff}
+.cat.ready{border-color:var(--sun);background:#fffaf0}
+.cat h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.cat h4 small{color:var(--muted);font-weight:700}
+.cat .chip{font-size:13px;padding:3px 10px;margin:0 4px 4px 0}
+.pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 10px;align-items:start}
+.pairs .col{display:flex;flex-direction:column;gap:8px}
+.pbtn{font:inherit;font-weight:700;font-size:15px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.pbtn.sel{border-color:var(--sun);background:#fff6dc}
+.pbtn.paired{opacity:.4}
+.made{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
+.made .chip{text-align:left;border-radius:12px}
+.story{background:#fbfcfb;border:2px solid var(--line);border-radius:16px;padding:14px 16px;line-height:2.1}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.found span{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;background:#eef0f4;color:var(--muted)}
+.found span.y{background:var(--okbg);color:var(--ok)}
+.mywords{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:10px;border:2px dashed var(--line);border-radius:14px}
+.mywords span{background:var(--hl-unk);border-radius:8px;padding:3px 10px;font-weight:700}
+.mywords .empty{background:none;color:var(--muted);font-weight:600;font-size:15px}
+.final{text-align:center}
+.final h2{font-family:'Baloo 2',sans-serif;font-size:26px;margin:0 0 4px}
+.checklist{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.checklist i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#e3e9f2;color:var(--muted);font-weight:800;display:grid;place-items:center}
+.checklist i.y{background:var(--ok);color:#fff}
+/* ===== text panel ===== */
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;background:var(--brand);color:#fff;border:none;border-radius:30px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);cursor:pointer}
+body.text-on .fab{display:none}
+.pane{position:fixed;top:0;right:0;bottom:0;width:var(--pane);background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px -20px rgba(0,0,0,.3);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s}
+body.text-on .pane{transform:none}
+@media (min-width:1100px){ body.text-on{padding-right:var(--pane)} }
+.pane-head{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.pane-title{font-weight:800;display:flex;align-items:center;gap:10px;font-size:18px}
+.pane-title small{font-weight:600;color:var(--muted);font-size:13px}
+.pane-close{margin-left:auto;background:var(--soft);border:none;border-radius:30px;padding:6px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.tool{font:inherit;border:2px solid transparent;border-radius:9px;padding:4px 11px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.tool.key{background:var(--hl-key)}.tool.ev{background:var(--hl-ev)}.tool.unk{background:var(--hl-unk)}.tool.er{background:#eee}
+.tool.on{border-color:var(--ink)}
+.tools .clear{margin-left:auto;background:none;border:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.focus-note{font-size:13px;color:var(--muted);margin-top:8px}
+.pane-body{overflow:auto;padding:16px 22px 60px;flex:1;-webkit-user-select:none;user-select:none}
+.pane-body h3{margin:0;font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.15}
+.pane-body .ms{color:var(--muted);margin:2px 0 14px;font-size:14px}
+.ap{position:relative;padding-left:34px;margin:0 0 14px;line-height:1.85;font-size:16px;transition:opacity .3s}
+.ap .badge{position:absolute;left:0;top:4px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.ap.dim{opacity:.3}
+.s{border-radius:4px;transition:box-shadow .3s,background .3s}
+.s.proof{box-shadow:0 0 0 3px var(--brand2);background:#f1ebfe}
+.aw{cursor:pointer;border-radius:3px;padding:0 1px}
+.aw:hover{background:#eef2f1}
+.aw.gl{border-bottom:2px dotted var(--muted)}
+.aw.key{background:var(--hl-key)}.aw.ev{background:var(--hl-ev)}.aw.unk{background:var(--hl-unk)}
+.gloss{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:6px}
+@media (max-width:1099px){
+  .pane{top:auto;left:0;width:auto;height:78vh;border-left:none;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
+}
+@media (max-width:560px){ .pane-title small{display:none} .paint,.cats{grid-template-columns:1fr} .pairs{grid-template-columns:1fr 1.3fr} .hero h1{font-size:29px} }
+</style>
+<script src="assets/hw-report.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <small>Unit 8 · 8.6 Reading</small>
+  <h1>The art heist files</h1>
+  <p>Scanning: who is who in a text about famous art thefts</p>
+</header>
+
+<div class="bar"><div class="prog"><div class="track"><div class="fill" id="fill"></div></div></div><span id="ptext">0 of 8 tasks done</span></div>
+
+<div class="card" id="nameCard">
+  <b>Your name</b>
+  <input class="name" id="student" placeholder="Type your name">
+</div>
+
+<!-- EX 1 -->
+<section class="card" id="ex1">
+  <span class="stage">Warm-up</span>
+  <div class="head"><div class="num">1</div><h2>What can you remember about the article in the Student's Book? Answer from memory.</h2></div>
+  <p class="tip">Don't look at the book. Short answers are fine.</p>
+  <div id="list1"></div>
+  <button class="btn" onclick="save1()">Save answers</button>
+  <div class="fb" id="ex1_fb"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="card" id="ex2">
+  <span class="stage">Engage</span>
+  <div class="head"><div class="num">2</div><h2>These two paintings have both been stolen from museums. Guess the title and the artist of each one.</h2></div>
+  <div class="paint">
+    <div class="frame"><label>PAINTING A</label><em>🙂</em><p>A woman with a very famous, mysterious smile.</p></div>
+    <div class="frame"><label>PAINTING B</label><em>😱</em><p>A person on a bridge holding their face, under a wild orange sky.</p></div>
+  </div>
+  <div id="list2"></div>
+  <button class="btn" onclick="check2()">Check my guesses</button>
+  <div class="fb" id="ex2_fb"></div>
+  <div id="ex2b" style="display:none;margin-top:14px">
+    <p style="margin:0 0 4px;font-weight:800">Now think and answer:</p>
+    <div class="qrow"><p>a) Why might someone steal a famous painting?</p><input id="q2a" placeholder="Maybe because…"></div>
+    <div class="qrow"><p>b) What do you think happens to most artworks that are stolen?</p><input id="q2b" placeholder="I think most of them…"></div>
+    <button class="btn" onclick="save2b()">Save</button>
+    <div class="fb" id="ex2b_fb"></div>
+  </div>
+</section>
+
+<div class="player">
+  <b>Track 8.06 · Stealing beauty</b>
+  <p>Listen while you read the article.</p>
+  <audio controls preload="none" src="u8-6-audio.mp3"></audio>
+</div>
+
+<button class="note" onclick="openPane(true)">
+  <div class="ic">📰</div>
+  <div><b>Stealing Beauty: famous art thefts</b><span>Tap to open the article. Tap words to mark them.</span>
+    <div class="legend"><span class="mk key">Key words</span><span class="mk ev">Evidence</span><span class="mk unk">Unknown</span></div></div>
+  <i>Open ›</i>
+</button>
+
+<!-- EX 3 -->
+<section class="card" id="ex3" data-text="A,B,C,D,E">
+  <span class="stage">Reading for gist</span>
+  <div class="head"><div class="num">3</div><h2>Read the text quickly. Which paragraph (A–E)…</h2></div>
+  <p class="tip">Mark the words that helped you <span class="mk ev">green</span>. Each paragraph is used once.</p>
+  <div id="list3"></div>
+  <button class="btn" onclick="check3()">Check</button>
+  <div class="fb" id="ex3_fb"></div>
+</section>
+
+<div class="strategy">
+  <b>Strategy: scanning for proper nouns</b>
+  <p style="margin:6px 0 0">Informative texts are full of names of people and places. You don't need to know them all. Look for the <b style="font-family:inherit;font-size:inherit">capital letters</b> and ask: is this a person, a place, a painting or an event?</p>
+</div>
+
+<!-- EX 4 -->
+<section class="card" id="ex4" data-text="A,B,C,D,E">
+  <span class="stage">Scanning</span>
+  <div class="head"><div class="num">4</div><h2>Find the names in the text and put them in the right file. Tap a name, then tap a file.</h2></div>
+  <p class="tip">Careful: 4 names don't go in any file. Leave them in the box. Tap a name in a file to move it back.</p>
+  <div class="chips" id="bank4"></div>
+  <div class="cats" id="cats4"></div>
+  <button class="btn" onclick="check4()">Check</button>
+  <div class="fb" id="ex4_fb"></div>
+</section>
+
+<!-- EX 5 -->
+<section class="card" id="ex5" data-text="A,B,C,D,E">
+  <span class="stage">Reading for detail</span>
+  <div class="head"><div class="num">5</div><h2>Read the text again and complete the sentences. Write one word in each gap.</h2></div>
+  <p class="tip">The words in the text and in the sentences are often different. Find the idea, not the same words.</p>
+  <ol class="items" id="list5"></ol>
+  <button class="btn" onclick="check5()">Check</button>
+  <div class="fb" id="ex5_fb"></div>
+</section>
+
+<!-- EX 6 -->
+<section class="card" id="ex6" data-text="A,B,D,E">
+  <span class="stage">Chunks from the text</span>
+  <div class="head"><div class="num">6</div><h2>Make chunks from the text. Tap the start, then tap the end.</h2></div>
+  <p class="tip">Not sure? Find the chunk in the text and mark it <span class="mk key">yellow</span>.</p>
+  <div class="pairs"><div class="col" id="left6"></div><div class="col" id="right6"></div></div>
+  <div class="made" id="made6"></div>
+  <button class="btn" onclick="check6()">Check</button>
+  <div class="fb" id="ex6_fb"></div>
+</section>
+
+<!-- EX 7 -->
+<section class="card" id="ex7">
+  <span class="stage">Practice</span>
+  <div class="head"><div class="num">7</div><h2>Another heist! Complete the story with the chunks. Tap a gap, then tap a chunk.</h2></div>
+  <div class="chips" id="bank7"></div>
+  <div class="story" id="story7"></div>
+  <button class="btn" onclick="check7()">Check</button>
+  <div class="fb" id="ex7_fb"></div>
+</section>
+
+<!-- EX 8 -->
+<section class="card" id="ex8">
+  <span class="stage">Writing</span>
+  <div class="head"><div class="num">8</div><h2>Vjeran Tomic was sentenced to eight years in prison. Is that a long or a short time for stealing famous paintings? Why?</h2></div>
+  <p class="tip">Write 50–80 words. Try to use at least 2 chunks from Task 6.</p>
+  <textarea id="t8" placeholder="I think eight years is… because…"></textarea>
+  <div class="found" id="found8"></div>
+  <p style="margin:6px 0 0;font-size:14px;color:var(--muted)" id="wc8">0 words · aim for 50–80</p>
+  <button class="btn" onclick="save8()">Save answer</button>
+  <div class="fb" id="ex8_fb"></div>
+</section>
+
+<!-- MY WORDS -->
+<div class="card">
+  <b>📌 My new words</b>
+  <p class="tip" style="margin:4px 0 10px">Words you marked <span class="mk unk">pink</span> in the text. They go to your teacher with your homework.</p>
+  <div class="mywords" id="myWords"><span class="empty">Nothing yet – mark unknown words pink in the text.</span></div>
+</div>
+
+<!-- SEND -->
+<section class="card final">
+  <h2>Case closed?</h2>
+  <p style="margin:0;color:var(--muted)">Complete all 8 tasks, then send your homework to your teacher.</p>
+  <div class="checklist" id="cl"></div>
+  <button class="btn big" id="sendBtn" onclick="send()" disabled>Send to my teacher</button>
+  <div class="fb" id="fbS"></div>
+</section>
+
+</div>
+
+<!-- ================= TEXT PANEL ================= -->
+<button class="fab" onclick="openPane(true)">📖 Text</button>
+<aside class="pane" id="pane">
+  <div class="pane-head">
+    <div class="pane-title">📖 Text panel <small>tap words to mark them</small><button class="pane-close" onclick="closePane(true)">Close text ✕</button></div>
+    <div class="tools" id="tools">
+      <button class="tool key on" data-m="key">Key words</button>
+      <button class="tool ev" data-m="ev">Evidence</button>
+      <button class="tool unk" data-m="unk">Unknown</button>
+      <button class="tool er" data-m="er">Eraser</button>
+      <button class="clear" onclick="clearMarks()">clear all</button>
+    </div>
+    <div class="focus-note" id="focusNote">Whole text needed for this task.</div>
+  </div>
+  <div class="pane-body">
+    <h3>Stealing Beauty: Famous Art Thefts</h3>
+    <div class="ms">Life Vision B1+ · Workbook p. 89</div>
+    <div id="article"></div>
+    <div class="gloss"><b>antique dealer</b> (n) someone who buys and sells old furniture, paintings, jewellery, etc.</div>
+  </div>
+</aside>
+
+<script src="assets/back-home.js"></script>
+<script>
+/* ===================== SETTINGS ===================== */
+const CFG = { homework: '8.6 The art heist files (Reading)', scriptUrl: 'https://script.google.com/macros/s/AKfycbz9M44yRHLZ5xiXLyQcyrWBYO5WEhRme9-e77Xzqjegq-1ARSMgm1clq07-2F_-dqgu/exec', key: 'moody-hw-2026', bye: 'Case closed! 🕵️' };
+/* ==================================================== */
+
+/* ---------- ARTICLE (*italic*, ^glossary^) ---------- */
+const ART = {
+ A:["David Van Auker was an ^antique dealer^ from Silver City in the US.",
+    "He used to help the families of people who had died to sell any furniture or art in their houses.",
+    "In 2017, he bought a painting he thought was interesting and put it in his shop.",
+    "He was going to sell it, but several customers told him they believed it was a valuable work of art.",
+    "After some research, Van Auker realised the painting was Willem de Kooning’s *Woman-Ochre*, which had been stolen from the University of Arizona Museum of Art 32 years earlier.",
+    "It was now worth $160 million.",
+    "He returned it to the museum, but who stole it remains a mystery."],
+ B:["Many other valuable paintings have been stolen from museums.",
+    "In 1911, an Italian called Vincenzo Perugia, who used to work at the Louvre in Paris, committed perhaps the most famous art theft of the 20th century.",
+    "He stole the *Mona Lisa* because he wanted to return it to Italy, the home of its creator, Leonardo da Vinci.",
+    "*The Scream* by Norwegian painter Edvard Munch was stolen not once, but twice.",
+    "In 1994, on the opening day of the Winter Olympics in Norway, it was taken from the National Museum in Oslo.",
+    "And in 2004, a different version of the painting was stolen from another Oslo museum.",
+    "Both versions would later be recovered."],
+ C:["The largest art theft in history occurred in 1990 when thieves took thirteen paintings from the Gardner Museum in Boston, US.",
+    "Together they were worth over $500 million and included the most valuable painting ever stolen, Johannes Vermeer’s *The Concert*.",
+    "They are still missing, despite a $5 million reward."],
+ D:["So why will thieves steal famous paintings?",
+    "Obviously, one reason is that they are worth millions of dollars.",
+    "They are also easy to hide and transport.",
+    "One thief, Vjeran Tomic, claimed he was inspired by a love of art.",
+    "Known to French police as ‘Spiderman’, he would climb the outside of buildings in Paris to commit burglaries, stealing paintings and jewellery from rich people’s apartments.",
+    "In May 2010, Tomic broke into the Musée d’Art Moderne and stole several paintings by artists such as Picasso, Matisse and Modigliani.",
+    "He was later caught and sentenced to eight years in prison."],
+ E:["Some countries have special police units to investigate art theft, but many do not.",
+    "It is estimated that less than 10% of all stolen artworks have ever been recovered.",
+    "The location of the others remains a mystery that may never be solved."]
+};
+
+const TASKS = ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8'];
+const done = {}; TASKS.forEach(t=>done[t]=false);
+const scores = {}, notes = {};
+const LS = 'hw:u8-6:';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(v){ return String(v||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”']/g,'').replace(/^(the|a|an) /,'').replace(/\s+/g,' ').trim(); }
+function words(v){ return String(v||'').trim().split(/\s+/).filter(Boolean).length; }
+function fb(id,text,cls){ const el=$(id); el.textContent=text; el.className='fb '+(cls||''); }
+function markDone(id){ done[id]=true; $(id).classList.add('done'); progress(); }
+function progress(){
+  const n=TASKS.filter(k=>done[k]).length;
+  $('fill').style.width=(n/TASKS.length*100)+'%';
+  $('ptext').textContent=n+' of '+TASKS.length+' tasks done';
+  $('cl').innerHTML=TASKS.map((k,i)=>'<i class="'+(done[k]?'y':'')+'">'+(i+1)+'</i>').join('');
+  $('sendBtn').disabled = n<TASKS.length || sent;
+}
+function score(id,s,max){
+  const first=!scores[id]; if(first){ scores[id]={s,max}; if(window.HWR) HWR.snap(id); }
+  const msg = s===max ? 'Perfect! '+s+'/'+max+(first?'':' (first score '+scores[id].s+'/'+max+' saved)')
+    : (first?'Score saved: '+s+'/'+max+'.':'Your first score ('+scores[id].s+'/'+max+') is already saved.')+' Fix the red ones and check again.';
+  return [msg, s===max?'good':'warn'];
+}
+
+/* ---------- TEXT PANEL ---------- */
+function renderArticle(){
+  let h='', it=false, gl=false;
+  Object.keys(ART).forEach(L=>{
+    h+='<p class="ap" data-p="'+L+'"><span class="badge">'+L+'</span>';
+    ART[L].forEach((s,j)=>{
+      const toks=s.split(/\s+/).map(t=>{
+        let cls='aw', txt=t;
+        const iOpen=txt.startsWith('*'), gOpen=txt.startsWith('^');
+        if(iOpen) it=true; if(gOpen) gl=true;
+        const isIt=it, isGl=gl;
+        if(/\*[^*]*$/.test(txt) && /\*/.test(txt.replace(/^\*/,''))) it=false;
+        if(/\^[^^]*$/.test(txt) && /\^/.test(txt.replace(/^\^/,''))) gl=false;
+        txt=txt.replace(/[*^]/g,'');
+        if(isGl) cls+=' gl';
+        const inner = isIt ? '<i>'+esc(txt)+'</i>' : esc(txt);
+        return '<span class="'+cls+'">'+inner+'</span>';
+      });
+      h+='<span class="s" id="'+L+(j+1)+'">'+toks.join(' ')+'</span> ';
+    });
+    h+='</p>';
+  });
+  $('article').innerHTML=h;
+  document.querySelectorAll('#article .aw').forEach((w,i)=>w.dataset.i=i);
+}
+let mode='key', painting=false, paintAdd=true;
+$('tools').addEventListener('click',e=>{const b=e.target.closest('.tool'); if(!b) return; mode=b.dataset.m; document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===b));});
+function applyMark(w){ ['key','ev','unk'].forEach(c=>w.classList.remove(c)); if(mode!=='er'&&paintAdd) w.classList.add(mode); saveMarks(); refreshWords(); }
+const art=$('article');
+art.addEventListener('pointerdown',e=>{const w=e.target.closest('.aw'); if(!w) return;
+  paintAdd=!(mode!=='er'&&w.classList.contains(mode)); applyMark(w);
+  if(e.pointerType==='mouse'){ painting=true; e.preventDefault(); }});
+art.addEventListener('pointermove',e=>{ if(!painting) return; const el=document.elementFromPoint(e.clientX,e.clientY); const w=el&&el.closest&&el.closest('.aw');
+  if(w){ const has=mode!=='er'&&w.classList.contains(mode); if(paintAdd!==has||mode==='er') applyMark(w); }});
+window.addEventListener('pointerup',()=>painting=false);
+function clearMarks(){ if(!confirm('Remove all your marks from the text?')) return; document.querySelectorAll('#article .aw').forEach(w=>w.classList.remove('key','ev','unk')); saveMarks(); refreshWords(); }
+function saveMarks(){ const m={}; document.querySelectorAll('#article .aw').forEach(w=>{ const c=['key','ev','unk'].find(x=>w.classList.contains(x)); if(c) m[w.dataset.i]=c; }); try{ localStorage.setItem(LS+'marks',JSON.stringify(m)); }catch(e){} }
+function loadMarks(){ try{ const m=JSON.parse(localStorage.getItem(LS+'marks')||'{}'); document.querySelectorAll('#article .aw').forEach(w=>{ if(m[w.dataset.i]) w.classList.add(m[w.dataset.i]); }); }catch(e){} }
+function refreshWords(){
+  const set=[]; document.querySelectorAll('#article .aw.unk').forEach(w=>{ const t=w.textContent.toLowerCase().replace(/[^a-zà-ÿ\-’']/g,''); if(t&&!set.includes(t)) set.push(t); });
+  $('myWords').innerHTML=set.length?set.map(t=>'<span>'+esc(t)+'</span>').join(''):'<span class="empty">Nothing yet – mark unknown words pink in the text.</span>';
+  window._myWords=set;
+}
+function showProof(ids){
+  openPane(true); document.querySelectorAll('.ap').forEach(p=>p.classList.remove('dim'));
+  document.querySelectorAll('.s.proof').forEach(s=>s.classList.remove('proof'));
+  ids.forEach(id=>{ const s=$(id); if(s) s.classList.add('proof'); });
+  const f=$(ids[0]); if(f) setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),250);
+  setTimeout(()=>document.querySelectorAll('.s.proof').forEach(s=>s.classList.remove('proof')),6000);
+}
+function proofBtn(ids){ return '<button class="lnk" onclick=\'showProof('+JSON.stringify(ids)+')\'>📍 Show me where</button>'; }
+let userClosed=false;
+function openPane(manual){ if(manual) userClosed=false; document.body.classList.add('text-on'); }
+function closePane(manual){ if(manual===true) userClosed=true; document.body.classList.remove('text-on'); }
+const obs=new IntersectionObserver(es=>{ es.forEach(en=>{ if(!en.isIntersecting) return; const t=en.target.dataset.text; if(!t) return;
+  const f=t.split(','); document.querySelectorAll('.ap').forEach(p=>p.classList.toggle('dim',!f.includes(p.dataset.p)));
+  $('focusNote').innerHTML = f.length===5 ? 'Whole text needed for this task.' : 'Focus on paragraph'+(f.length>1?'s':'')+' <b>'+f.join(', ')+'</b> for this task.';
+  if(window.innerWidth>=1100 && !userClosed) openPane(); }); },{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[data-text]').forEach(s=>obs.observe(s));
+
+/* ---------- EX 1: recall (teacher checks) ---------- */
+const Q1=['Who was Stéphane Breitwieser?','Roughly how many works of art did he steal?','According to Breitwieser, why did he steal art?','What did his mother do after he was arrested?'];
+$('list1').innerHTML=Q1.map((q,i)=>'<div class="qrow"><p>'+(i+1)+'. '+q+'</p><input id="q1_'+i+'" placeholder="Your answer…"></div>').join('');
+function save1(){
+  const v=Q1.map((_,i)=>$('q1_'+i).value.trim());
+  if(v.filter(Boolean).length<3) return fb('ex1_fb','Answer at least 3 questions. A guess is OK!','warn');
+  notes.ex1='EX 1 (Student’s Book article, from memory)\n'+Q1.map((q,i)=>(i+1)+') '+q+' → '+(v[i]||'—')).join('\n');
+  fb('ex1_fb','Saved! Your teacher will check this one.','good'); if(window.HWR) HWR.snap('ex1'); markDone('ex1');
+}
+
+/* ---------- EX 2: guess the paintings ---------- */
+const E2=[['A','Title',['mona lisa','la gioconda','gioconda','la joconde']],['A','Artist',['leonardo da vinci','leonardo','da vinci','leonardo davinci','davinci']],
+          ['B','Title',['scream']],['B','Artist',['edvard munch','munch','edward munch']]];
+let guess2=null;
+const K2=['Mona Lisa','Leonardo da Vinci','The Scream','Edvard Munch'];
+$('list2').innerHTML=E2.map((e,i)=>'<div class="qrow"><p>Painting '+e[0]+' · '+e[1]+'</p><input id="g2_'+i+'" placeholder="'+(e[1]==='Title'?'The title…':'The artist…')+'"><span class="akey" id="k2_'+i+'"></span></div>').join('');
+function check2(){
+  if(E2.some((_,i)=>!$('g2_'+i).value.trim())) return fb('ex2_fb','Write a guess in every box – no idea? Just guess!','warn');
+  let s=0; E2.forEach((e,i)=>{ const v=norm($('g2_'+i).value); const ok=e[2].some(a=>v===a||v.includes(a)); const el=$('g2_'+i); el.classList.remove('ok','bad'); el.classList.add(ok?'ok':'bad'); if(ok) s++; $('k2_'+i).textContent=ok?'':'Answer: '+K2[i]; });
+  if(guess2===null) guess2=s;
+  fb('ex2_fb', s===4?'Wow, art expert! 4/4':'You guessed '+s+'/4. Now you know – both are in the article!', s===4?'good':'warn');
+  $('ex2b').style.display='block';
+}
+function save2b(){
+  const a=$('q2a').value.trim(), b=$('q2b').value.trim();
+  if(!a||!b) return fb('ex2b_fb','Answer both questions.','warn');
+  if(guess2===null) return fb('ex2b_fb','Check your guesses first.','warn');
+  notes.ex2='EX 2 (guessed '+guess2+'/4 titles & artists)\na) Why steal a famous painting? → '+a+'\nb) What happens to stolen art? → '+b;
+  fb('ex2b_fb','Saved! Now read the article and see if you were right.','good'); if(window.HWR) HWR.snap('ex2'); markDone('ex2');
+}
+
+/* ---------- EX 3: gist ---------- */
+const E3=[['attempts to explain the actions of some art thieves?','D',['D1','D2','D3','D4']],
+          ['describes the theft of some expensive paintings which have never been found?','C',['C1','C3']],
+          ['talks about someone who bought a painting but did not know it had been stolen?','A',['A3','A5']],
+          ['gives information about how stolen art is recovered?','E',['E1','E2']],
+          ['explains what happened to the two paintings in Task 2?','B',['B3','B4','B5']]];
+let a3=Array(E3.length).fill(null), m3=Array(E3.length).fill(''), show3=false;
+function r3(){
+  $('list3').innerHTML=E3.map((q,i)=>'<div class="qrow"><p>'+(i+1)+'. … '+q[0]+'</p><div class="abc">'+
+    ['A','B','C','D','E'].map(L=>'<button class="'+(a3[i]===L?'on '+m3[i]:'')+'" onclick="pick3('+i+',\''+L+'\')">'+L+'</button>').join('')+
+    (show3&&m3[i]==='bad'?proofBtn(q[2]):'')+'</div></div>').join('');
+}
+function pick3(i,L){ a3[i]=L; m3[i]=''; r3(); }
+function check3(){
+  if(a3.some(x=>!x)) return fb('ex3_fb','Choose a paragraph for every sentence.','warn');
+  let s=0; a3.forEach((x,i)=>{ const ok=x===E3[i][1]; m3[i]=ok?'ok':'bad'; if(ok) s++; }); show3=true; r3();
+  const [m,c]=score('ex3',s,E3.length); fb('ex3_fb',m,c); markDone('ex3');
+}
+
+/* ---------- EX 4: scanning – sort the names ---------- */
+const CATS4=[{t:'4 paintings',k:['Woman-Ochre','Mona Lisa','The Scream','The Concert']},
+  {t:'7 artists',k:['Willem de Kooning','Leonardo da Vinci','Edvard Munch','Johannes Vermeer','Picasso','Matisse','Modigliani']},
+  {t:'5 museums',k:['University of Arizona Museum of Art','the Louvre','National Museum','Gardner Museum','Musée d’Art Moderne']},
+  {t:'2 art thieves',k:['Vincenzo Perugia','Vjeran Tomic']},
+  {t:'1 art dealer',k:['David Van Auker']},
+  {t:'1 international event',k:['the Winter Olympics']}];
+const EXTRA4=['Silver City','Boston','Oslo','Spiderman'];
+const ALL4=(()=>{ const a=CATS4.flatMap(c=>c.k).concat(EXTRA4); let x=7; return a.map(v=>({v,r:(x=(x*9301+49297)%233280)})).sort((p,q)=>p.r-q.r).map(o=>o.v); })();
+let place4={}, sel4=null, mark4={};
+function r4(){
+  $('bank4').innerHTML=ALL4.filter(n=>place4[n]===undefined).map(n=>'<button class="chip '+(sel4===n?'sel':'')+' '+(mark4[n]||'')+'" onclick="tap4(this.dataset.n)" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')||'<span style="color:var(--muted);font-size:15px">Box is empty</span>';
+  $('cats4').innerHTML=CATS4.map((c,ci)=>{ const inC=ALL4.filter(n=>place4[n]===ci);
+    return '<div class="cat '+(sel4!==null?'ready':'')+'" onclick="drop4('+ci+')"><h4>'+c.t+'<small>'+inC.length+'/'+c.k.length+'</small></h4>'+
+      inC.map(n=>'<button class="chip '+(mark4[n]||'')+'" data-n="'+esc(n)+'" onclick="event.stopPropagation();back4(this.dataset.n)">'+esc(n)+'</button>').join('')+'</div>'; }).join('');
+}
+function tap4(n){ sel4 = sel4===n?null:n; r4(); }
+function drop4(ci){ if(sel4===null) return fb('ex4_fb','Tap a name in the box first.','warn'); place4[sel4]=ci; delete mark4[sel4]; sel4=null; fb('ex4_fb',''); r4(); }
+function back4(n){ delete place4[n]; delete mark4[n]; r4(); }
+function check4(){
+  const need=CATS4.reduce((a,c)=>a+c.k.length,0);
+  if(Object.keys(place4).length<need) return fb('ex4_fb','Put '+need+' names in the files first ('+Object.keys(place4).length+' so far).','warn');
+  let s=0; mark4={};
+  ALL4.forEach(n=>{ if(place4[n]===undefined) return; const ok=CATS4[place4[n]].k.includes(n); mark4[n]=ok?'ok':'bad'; if(ok) s++; });
+  r4(); const [m,c]=score('ex4',s,need); fb('ex4_fb',m,c); markDone('ex4');
+}
+
+/* ---------- EX 5: complete the sentences ---------- */
+const E5=[
+ {t:'Some of David Van Auker’s [[0]] thought the painting he had displayed in his shop was [[1]].', a:[['customers'],['valuable','a valuable work of art','valuable work of art']], p:['A4']},
+ {t:'A(n) [[0]] employee at the [[1]] museum stole a famous painting in 1911.', a:[['italian'],['louvre','paris']], p:['B2']},
+ {t:'Two different [[0]] of a work by Edvard Munch were stolen in [[1]], ten years apart.', a:[['versions'],['oslo','norway']], p:['B5','B6']},
+ {t:'A huge cash [[0]] was offered to find the [[1]] Boston paintings, but they have not yet been recovered.', a:[['reward'],['missing','stolen','thirteen','13']], p:['C3']},
+ {t:'It isn’t difficult to [[0]] stolen artworks or [[1]] them, which is why some criminals commit this type of theft.', a:[['hide'],['transport']], p:['D3']},
+ {t:'Vjeran Tomic, also called [[0]] by police, said he stole because art [[1]] him.', a:[['spiderman','spider-man','spider man'],['inspired']], p:['D4','D5']},
+ {t:'Only a small percentage of stolen art is [[0]] – and where the rest of it is remains a [[1]].', a:[['recovered','found'],['mystery']], p:['E2','E3']}];
+$('list5').innerHTML=E5.map((it,i)=>'<li>'+it.t.replace(/\[\[(\d)\]\]/g,(_,g)=>'<input class="gap" id="g5_'+i+'_'+g+'" autocomplete="off">')+'<span class="akey" id="k5_'+i+'"></span></li>').join('');
+function check5(){
+  const all=document.querySelectorAll('#list5 .gap');
+  if([...all].some(x=>!x.value.trim())) return fb('ex5_fb','Fill all the gaps first.','warn');
+  let s=0,max=0;
+  E5.forEach((it,i)=>{ let bad=false; it.a.forEach((acc,g)=>{ max++; const el=$('g5_'+i+'_'+g); const ok=acc.includes(norm(el.value)); el.classList.remove('ok','bad'); el.classList.add(ok?'ok':'bad'); if(ok) s++; else bad=true; });
+    $('k5_'+i).innerHTML = bad ? proofBtn(it.p) : ''; });
+  const [m,c]=score('ex5',s,max); fb('ex5_fb',m,c); markDone('ex5');
+}
+
+/* ---------- EX 6: chunk halves ---------- */
+const L6=['commit','break','be sentenced','remain','be worth','be inspired','be easy to'];
+const R6=['millions of dollars','a mystery','hide and transport','into a museum','by a love of art','an art theft','to eight years in prison'];
+const KEY6={'commit':'an art theft','break':'into a museum','be sentenced':'to eight years in prison','remain':'a mystery','be worth':'millions of dollars','be inspired':'by a love of art','be easy to':'hide and transport'};
+let selL=null, pairs6=[], m6=[];
+function r6(){
+  $('left6').innerHTML=L6.map(w=>'<button class="pbtn '+(selL===w?'sel':'')+(pairs6.some(p=>p[0]===w)?' paired':'')+'" onclick="tapL6(\''+w+'\')">'+w+'</button>').join('');
+  $('right6').innerHTML=R6.map(w=>'<button class="pbtn'+(pairs6.some(p=>p[1]===w)?' paired':'')+'" onclick="tapR6(\''+w+'\')">… '+w+'</button>').join('');
+  $('made6').innerHTML=pairs6.map((p,i)=>'<button class="chip '+(m6[i]||'')+'" onclick="undo6('+i+')">'+p[0]+' '+p[1]+'</button>').join('');
+}
+function tapL6(w){ if(pairs6.some(p=>p[0]===w)) return; selL = selL===w?null:w; r6(); }
+function tapR6(w){ if(pairs6.some(p=>p[1]===w)) return; if(!selL) return fb('ex6_fb','Tap the start of a chunk first (left column).','warn'); pairs6.push([selL,w]); selL=null; m6=[]; fb('ex6_fb',''); r6(); }
+function undo6(i){ pairs6.splice(i,1); m6=[]; r6(); }
+function check6(){
+  if(pairs6.length<L6.length) return fb('ex6_fb','Make all '+L6.length+' chunks first.','warn');
+  let s=0; m6=pairs6.map(p=>{ const ok=KEY6[p[0]]===p[1]; if(ok) s++; return ok?'ok':'bad'; }); r6();
+  const [m,c]=score('ex6',s,L6.length); fb('ex6_fb',m+(s===L6.length?' Now find them in the text and mark them yellow.':' Tap a red chunk to undo it.'),c); markDone('ex6');
+}
+
+/* ---------- EX 7: new story ---------- */
+const BANK7=['broke into','was worth','was inspired by','committed','was caught','was sentenced to','remains a mystery'];
+const ST7=['Last summer, a 19-year-old thief','a small gallery in Rome at 3 a.m. He took just one painting, which','over two million euros. Later, he told the police he','a film about a famous art heist. It was the first crime he had ever','. But he wasn’t very clever: he','two days later because he posted a selfie with the painting online! In court, he','four years in prison. Why he chose that painting still','.'];
+const KEY7=['broke into','was worth','was inspired by','committed','was caught','was sentenced to','remains a mystery'];
+let f7=Array(KEY7.length).fill(null), m7=Array(KEY7.length).fill(''), act7=0;
+function r7(){
+  $('bank7').innerHTML=BANK7.map(w=>'<button class="chip '+(f7.includes(w)?'used':'')+'" onclick="chip7(\''+w+'\')">'+w+'</button>').join('');
+  let h=''; ST7.forEach((t,i)=>{ h+=esc(t); if(i<KEY7.length) h+=' <span class="slot '+(i===act7?'active ':'')+m7[i]+'" onclick="slot7('+i+')">'+(f7[i]||'&nbsp;')+'</span> '; });
+  $('story7').innerHTML=h.replace(/ \./g,'.');
+}
+function slot7(i){ if(f7[i]){ f7[i]=null; m7[i]=''; } act7=i; r7(); }
+function chip7(w){ if(f7.includes(w)) return; if(act7<0) act7=f7.findIndex(x=>!x); if(act7<0) return; f7[act7]=w; m7[act7]=''; act7=f7.findIndex(x=>!x); r7(); }
+function check7(){
+  if(f7.some(x=>!x)) return fb('ex7_fb','Fill all the gaps first.','warn');
+  let s=0; f7.forEach((w,i)=>{ const ok=w===KEY7[i]; m7[i]=ok?'ok':'bad'; if(ok) s++; }); act7=-1; r7();
+  const [m,c]=score('ex7',s,KEY7.length); fb('ex7_fb',m,c); markDone('ex7');
+}
+
+/* ---------- EX 8: opinion ---------- */
+const CH8=[['commit',/\bcommit(s|ted|ting)?\b/],['break into',/\b(break|breaks|broke|broken|breaking) into\b/],['sentenced to',/\bsentenced to\b/],['remain a mystery',/\bremain(s|ed)? a mystery\b/],['be worth',/\bworth\b/],['inspired by',/\binspired by\b/],['easy to hide',/\beasy to (hide|transport)\b/]];
+function upd8(){ const t=$('t8').value.toLowerCase();
+  $('wc8').textContent=words(t)+' words · aim for 50–80';
+  $('found8').innerHTML=CH8.map(c=>'<span class="'+(c[1].test(t)?'y':'')+'">'+(c[1].test(t)?'✓ ':'')+c[0]+'</span>').join(''); }
+$('t8').addEventListener('input',upd8);
+function save8(){
+  const t=$('t8').value.trim();
+  if(words(t)<35) return fb('ex8_fb','Write a bit more – at least 35 words, and give a reason.','warn');
+  const used=CH8.filter(c=>c[1].test(t.toLowerCase())).length;
+  notes.ex8='EX 8 (opinion: 8 years in prison) · chunks used: '+used+'\n'+t;
+  fb('ex8_fb', used>=2?'Saved! Great use of chunks. ✔':'Saved! Next time try to use 2 chunks from Task 6.','good'); if(window.HWR) HWR.snap('ex8'); markDone('ex8');
+}
+
+/* ---------- SEND ---------- */
+let sent=false;
+const fromLink=new URLSearchParams(location.search).get('s');
+if(fromLink){ $('student').value=fromLink; $('nameCard').style.display='none'; }
+function send(){
+  const student=$('student').value.trim();
+  if(!student){ $('nameCard').style.display='block'; $('student').focus(); return fb('fbS','Please type your name at the top first.','warn'); }
+  let s=0,max=0; const parts=[];
+  TASKS.forEach(k=>{ if(scores[k]){ s+=scores[k].s; max+=scores[k].max; parts.push('Ex'+k.slice(2)+' '+scores[k].s+'/'+scores[k].max); } });
+  let open=TASKS.filter(k=>notes[k]).map(k=>notes[k]).join('\n\n');
+  if((window._myWords||[]).length) open+='\n\nUNKNOWN WORDS (marked pink)\n'+window._myWords.join(', ');
+  const btn=$('sendBtn'); btn.disabled=true; fb('fbS','Sending...','');
+  fetch(CFG.scriptUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({key:CFG.key,homework:CFG.homework,student,score:s,max,breakdown:parts.join(' · '),open,page:location.href.split('?')[0]})})
+  .then(()=>{ sent=true; fb('fbS','Sent! Your score: '+s+'/'+max+'. '+CFG.bye,'good'); btn.textContent='Sent ✓'; })
+  .catch(()=>{ btn.disabled=false; fb('fbS','Not sent. Check your internet and try again.','warn'); });
+}
+
+renderArticle(); loadMarks(); refreshWords(); r3(); r4(); r6(); r7(); upd8(); progress();
+</script>
+</body>
+</html>
