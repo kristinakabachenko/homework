@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening &amp; Reading: Going the extra mile</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a; --body:#4a4a4a; --muted:#8a8580;
+  --paper:#ffffff; --desk:#f7f4ee; --cream:#fbf9f0; --line:#e8e2d6;
+  --pink:#f6dce5; --pink-d:#693751; --pink-m:#c97b9c;
+  --blue:#d2e4f8; --blue-d:#274d71; --blue-m:#7f98b3;
+  --peach:#f5ddd1;
+  --ok:#2f8a57; --ok-bg:#e3f4ea; --bad:#b33a3a; --bad-bg:#fbe5e5;
+  --hl-y:#fff0a3; --hl-g:#c8efd4; --hl-p:#f9cfdc;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 100px;transition:margin .35s}
+header{margin-bottom:18px}
+.pills{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.pill.unit{background:var(--blue);color:var(--blue-d)}
+.pill.lis{background:var(--blue-d);color:#fff}
+h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(28px,6vw,40px);margin:0 0 4px;line-height:1.1}
+.sub{color:var(--body);margin:0}
+.road{display:flex;gap:6px;margin:22px 0 20px;flex-wrap:wrap}
+.step{flex:1 1 0;min-width:0;white-space:nowrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 6px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px;overflow:hidden}
+.step b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--body);font-size:12px;flex:none}
+.step.active{border-color:var(--blue-m);color:var(--ink)}
+.step.active b{background:var(--blue-d);color:#fff}
+.step.done{color:var(--ok)} .step.done b{background:var(--ok);color:#fff}
+.step.locked{opacity:.55}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+@media (max-width:480px){.card{padding:18px 16px}}
+.card h2{font-size:20px;margin:0 0 4px}
+.card .hint{color:var(--body);margin:0 0 18px;font-size:15px}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:600}
+.btn:hover{background:#333}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.blue{background:var(--blue-d)}
+.btn.small{padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{justify-content:flex-end}
+input[type=text],textarea{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue-m)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.feedback.ok{background:var(--ok-bg);color:var(--ok)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--blue);color:var(--blue-d);margin-bottom:10px}
+.tag.free{background:var(--pink);color:var(--pink-d)}
+.tag.script{background:var(--blue-d);color:#fff}
+.small{font-size:13px;color:var(--muted)}
+
+/* audio */
+.player{background:var(--blue-d);color:#fff;border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+.player b{font-family:"Fraunces",Georgia,serif;font-size:19px}
+.player p{margin:4px 0 0;font-size:14px;opacity:.85}
+.player iframe{width:100%;height:100px;border:0;border-radius:12px;margin-top:10px;background:#fff}
+.player audio{width:100%;margin-top:10px}
+.player a{color:#cfe2f7;font-size:14px}
+
+/* lists */
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .n{font-weight:700;color:var(--muted);margin-right:6px}
+.tick{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.tick input{margin-top:5px;accent-color:var(--blue-d);width:17px;height:17px;flex:none}
+.tick.ok{border-color:var(--ok);background:var(--ok-bg)} .tick.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:15px;color:var(--ink)}
+.opt.on{border-color:var(--blue-d);background:var(--blue);font-weight:600}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.q{font-weight:600}
+
+/* dictation */
+.dict{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:var(--cream)}
+.dict .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dict .play{background:var(--blue-d);color:#fff;border:0;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.dict .play:disabled{opacity:.4}
+.dict .left{font-size:13px;color:var(--muted)}
+.diff{margin-top:8px;font-size:15px;line-height:1.8}
+.diff .miss{background:var(--bad-bg);color:var(--bad);border-radius:5px;padding:0 4px;text-decoration:underline dotted}
+.diff .hit{color:var(--ok)}
+
+/* gaps */
+.gapin{display:inline-block;width:auto;min-width:150px;max-width:240px;padding:2px 8px!important;border-radius:8px!important;font-size:15px!important;vertical-align:baseline}
+.gapin.short{min-width:90px;max-width:130px}
+.gapin.ok{border-color:var(--ok)!important;background:var(--ok-bg)!important;color:var(--ok)}
+.gapin.bad{border-color:var(--bad)!important;background:var(--bad-bg)!important;color:var(--bad)}
+.key{font-size:13px;color:var(--ok);margin-left:6px;font-weight:600}
+.lineh{line-height:2.1}
+.hl-hint{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:4px}
+.hl-hint.y{background:var(--hl-y)} .hl-hint.g{background:var(--hl-g)} .hl-hint.p{background:var(--hl-p)}
+
+/* gate */
+.gate{text-align:center;padding:36px 24px;border:2px dashed var(--line);background:transparent}
+.gate .lock{font-size:36px}
+.gate p{color:var(--muted);margin:6px 0 0}
+
+/* writing */
+.brief{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.brief p{margin:0 0 8px}.brief p:last-child{margin:0}
+.msg{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 12px;margin:8px 0;max-width:90%}
+.msg .who{font-weight:700;font-size:13px;display:block;color:var(--pink-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chip{font-size:13px;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);background:#fff}
+.chip.on{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.meterline{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--body);margin-top:10px}
+.meterline b{color:var(--ink)}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+
+/* results */
+.score{font-family:"Fraunces",Georgia,serif;font-size:54px;line-height:1;margin:6px 0}
+table.sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+table.sum td{padding:8px 4px;border-bottom:1px solid var(--line)}
+table.sum td:last-child{text-align:right;font-weight:600}
+
+/* ===== SCRIPT DRAWER ===== */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:430px;max-width:100%;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(39,77,113,.15);z-index:30;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.dhead{background:var(--blue-d);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.dhead b{font-family:"Fraunces",Georgia,serif;font-size:19px;flex:1}
+.dhead button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:99px;width:32px;height:32px;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--cream);align-items:center}
+.tool{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:5px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tool i{display:inline-block;width:14px;height:14px;border-radius:4px}
+.tool.edit.on{background:var(--blue-d);color:#fff;border-color:var(--blue-d)}
+.tools .sep{flex:1}
+.dtip{font-size:12.5px;color:var(--muted);padding:6px 14px 0}
+.stext{flex:1;overflow:auto;padding:12px 18px 40px;font-size:15.5px;line-height:1.75;outline:none}
+.stext p{margin:0 0 12px}
+.stext b{color:var(--blue-d)}
+.stext[contenteditable=true]{background:#fffdf5;box-shadow:inset 0 0 0 2px var(--hl-y)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;background:var(--blue-d);color:#fff;border:0;border-radius:99px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px rgba(39,77,113,.35)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@keyframes glow{0%{box-shadow:-12px 0 40px rgba(39,77,113,.15)}50%{box-shadow:-12px 0 60px rgba(201,123,156,.6)}100%{box-shadow:-12px 0 40px rgba(39,77,113,.15)}}
+.drawer.glow{animation:glow 1.4s 2}
+@media (min-width:1220px){
+  body.script-open .wrap{margin-left:max(16px,calc((100vw - 430px - 760px)/2))}
+  body.script-open .fab{display:none}
+}
+@media (max-width:700px){
+  .drawer{top:auto;width:100%;height:52vh;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(105%)}
+  .dhead{border-radius:20px 20px 0 0}
+}
+
+/* 1D additions */
+.row-opts{flex-direction:row;flex-wrap:wrap}
+.row-opts .opt{flex:1 1 120px}
+#t5List .row-opts{flex-direction:column}
+.why{margin-top:6px;color:var(--ok)}
+.atitle{font-family:"Fraunces",Georgia,serif;font-size:26px!important;color:var(--blue-d)}
+.alead{color:var(--blue-d);font-weight:600;margin:6px 0 14px}
+.atools{border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.atext{max-height:none;overflow:visible;padding:12px 4px 4px;border-radius:12px}
+.atext .pn{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 4px}
+</style>
+<script src="assets/hw-report.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pills"><span class="pill unit">Unit 1D</span><span class="pill lis">listening</span><span class="pill lis" style="background:var(--pink-d)">reading</span></div>
+    <h1>Going the extra mile</h1>
+    <p class="sub">Homework. Three people talk about their favourite teachers, then you read about two teachers who changed children's lives. Highlight, take notes and keep the best phrases.</p>
+  </header>
+
+  <section class="card" id="nameCard">
+    <h2>Hi! What's your name?</h2>
+    <p class="hint">Your teacher will see your results.</p>
+    <div class="row">
+      <input type="text" id="studentName" placeholder="Your name" style="flex:1;min-width:180px">
+      <button class="btn" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <nav class="road hidden" id="road"></nav>
+
+  <div id="main" class="hidden">
+    <div class="player" id="player">
+      <b>🎧 Audio 1.10</b>
+      <p>Ilsa, Brayden and Joanna describe their favourite teachers.</p>
+      <div id="audioBox"></div>
+    </div>
+
+    <!-- Ex1 -->
+    <section class="card" id="ex1">
+      <span class="tag">Task 1 · Gist</span>
+      <h2>Who gives these reasons?</h2>
+      <p class="hint">Listen. Who gives each reason for liking their teacher: <b>Ilsa</b>, <b>Brayden</b> or <b>Joanna</b>?</p>
+      <ol class="list" id="t1List"></ol>
+      <div class="row right" style="margin-top:14px"><button class="btn" id="t1Check">Check</button></div>
+      <div class="feedback hidden" id="t1Fb"></div>
+    </section>
+
+    <!-- Ex2 -->
+    <section class="card" id="ex2">
+      <span class="tag">Task 2 · Detail</span>
+      <h2>Listen again and choose the correct person</h2>
+      <p class="hint">Who says it? Careful: two speakers can sound similar, so listen for the exact idea.</p>
+      <ol class="list" id="t2List"></ol>
+      <div class="row right" style="margin-top:14px"><button class="btn" id="t2Check">Check</button></div>
+      <div class="feedback hidden" id="t2Fb"></div>
+    </section>
+
+    <section class="card gate" id="gate">
+      <div class="lock">📜</div>
+      <b>The script and the article are locked</b>
+      <p>Check Tasks 1–2 to open them and the next tasks.</p>
+    </section>
+
+    <div id="scriptPart" class="hidden">
+      <!-- Ex3 -->
+      <section class="card" id="ex3">
+        <span class="tag script">Task 3 · Script work</span>
+        <h2>Phrase hunt: what great teachers do</h2>
+        <p class="hint">The script is open 📜 (tap the 📜 Script button if you closed it). Find the words and phrases that mean the things below. Type them as they are in the script, and <b>highlight each one in yellow</b> <span class="hl-hint y">like this</span>.</p>
+        <ol class="list lineh" id="t3List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t3Check">Check</button></div>
+        <div class="feedback hidden" id="t3Fb"></div>
+      </section>
+
+      <!-- Ex4 -->
+      <section class="card" id="ex4">
+        <span class="tag script">Task 4 · Script work</span>
+        <h2>Spot the grammar: would and conditionals</h2>
+        <p class="hint">Remember our conditionals lesson? Complete the sentences. Then find Joanna's sentence with <i>would have</i> and Brayden's sentence with <i>she'd</i> and <b>highlight them in pink</b> <span class="hl-hint p">like this</span>.</p>
+        <ol class="list lineh" id="t4List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t4Check">Check</button></div>
+        <div class="feedback hidden" id="t4Fb"></div>
+      </section>
+
+      <!-- ARTICLE -->
+      <section class="card" id="articleCard">
+        <span class="tag" style="background:var(--pink);color:var(--pink-d)">Reading</span>
+        <h2 class="atitle">Going the extra mile</h2>
+        <p class="alead">All of us can think of a significant teacher we've had. But, every now and then, a teacher comes along who astounds everyone by the lengths to which they are willing to go.</p>
+        <div class="tools atools" id="aTools">
+          <button type="button" class="tool" data-hl="y"><i style="background:var(--hl-y)"></i>Yellow</button>
+          <button type="button" class="tool" data-hl="g"><i style="background:var(--hl-g)"></i>Green</button>
+          <button type="button" class="tool" data-hl="p"><i style="background:var(--hl-p)"></i>Pink</button>
+          <button type="button" class="tool" data-hl="x">🧽 Erase</button>
+          <span class="sep"></span>
+          <button type="button" class="tool edit" id="aEditBtn">✏️ Edit text</button>
+          <button type="button" class="tool" id="aResetBtn" title="Get the original text back">↺</button>
+        </div>
+        <div class="dtip">Select words, then tap a colour. Turn on ✏️ to write your own notes right in the article.</div>
+        <div class="stext atext" id="articleText" spellcheck="false"></div>
+      </section>
+
+      <!-- Ex5 -->
+      <section class="card" id="ex5">
+        <span class="tag" style="background:var(--pink);color:var(--pink-d)">Task 5 · Reading for gist</span>
+        <h2>Choose a heading for each paragraph</h2>
+        <p class="hint">There is one extra heading.</p>
+        <ol class="list" id="t5List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t5Check">Check</button></div>
+        <div class="feedback hidden" id="t5Fb"></div>
+      </section>
+
+      <!-- Ex6 -->
+      <section class="card" id="ex6">
+        <span class="tag" style="background:var(--pink);color:var(--pink-d)">Task 6 · Detail</span>
+        <h2>True or false?</h2>
+        <p class="hint">Read the article again. Find the proof and highlight it, if you like.</p>
+        <ol class="list" id="t6List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t6Check">Check</button></div>
+        <div class="feedback hidden" id="t6Fb"></div>
+      </section>
+
+      <!-- Ex7 -->
+      <section class="card" id="ex7">
+        <span class="tag" style="background:var(--pink);color:var(--pink-d)">Task 7 · Text work</span>
+        <h2>Phrase hunt in the article</h2>
+        <p class="hint">Find the words and phrases in the article that mean the things below. Type them as they are in the text and <b>highlight them in green</b> <span class="hl-hint g">like this</span>.</p>
+        <ol class="list lineh" id="t7List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t7Check">Check</button></div>
+        <div class="feedback hidden" id="t7Fb"></div>
+      </section>
+
+      <!-- Ex8 -->
+      <section class="card" id="ex8">
+        <span class="tag">Task 8 · Use it</span>
+        <h2>Steal the phrases</h2>
+        <p class="hint">Complete the real-life sentences with phrases from the script and the article. Change the form if you need to. The first letters are given.</p>
+        <ol class="list lineh" id="t8List"></ol>
+        <div class="row right" style="margin-top:14px"><button class="btn" id="t8Check">Check</button></div>
+        <div class="feedback hidden" id="t8Fb"></div>
+      </section>
+
+      <!-- Ex9 -->
+      <section class="card" id="ex9">
+        <span class="tag free">Task 9 · Your turn</span>
+        <h2>Thank a teacher who went the extra mile</h2>
+        <div class="brief">
+          <p>Think of a real teacher, coach or tutor who made a difference to you. Write them a <b>thank-you message</b> (<b>100–150 words</b>): an email, a post or a card. Then really send it, if you can! 💌</p>
+          <p>Say what they did, how it changed things for you and what you remember most. Use <b>at least 4 phrases</b> from today and <b>one</b> <i>If it hadn't been for…</i> or <i>If you hadn't…, I wouldn't have…</i></p>
+          <p class="small">Bonus from Unit 1: <i>fulfil my potential · find my own path · a nurturing environment · What I remember most is…</i></p>
+        </div>
+        <textarea id="essay" rows="9" placeholder="Dear Ms …, I've been meaning to write to you for years…"></textarea>
+        <div class="meterline"><span>Words: <b id="wc">0</b></span><span>Phrases from today: <b id="phc">0</b> / 4</span><span>Conditional: <b id="cond">✗</b></span></div>
+        <div class="lbl">Phrases you've used</div>
+        <div class="chips" id="phChips"></div>
+      </section>
+
+      <section class="card" id="sendCard">
+        <span class="tag">Finish</span>
+        <h2>Send your homework</h2>
+        <p class="small" id="submitHint">Check all the tasks and write at least 100 words in Task 9 first.</p>
+        <div class="row right" style="margin-top:10px"><button class="btn blue" id="submitBtn" disabled>Finish &amp; send to my teacher</button></div>
+      </section>
+
+      <section class="card hidden" id="results">
+        <span class="tag">Done</span>
+        <h2>Your results</h2>
+        <div class="score" id="bigScore"></div>
+        <table class="sum" id="sumTable"></table>
+        <p class="small" id="sendStatus"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT DRAWER -->
+<aside class="drawer" id="drawer" aria-label="Audioscript">
+  <div class="dhead"><b>📜 Audioscript 1.10</b><button type="button" id="closeDrawer" aria-label="Close">×</button></div>
+  <div class="tools" id="sTools">
+    <button type="button" class="tool" data-hl="y"><i style="background:var(--hl-y)"></i>Yellow</button>
+    <button type="button" class="tool" data-hl="g"><i style="background:var(--hl-g)"></i>Green</button>
+    <button type="button" class="tool" data-hl="p"><i style="background:var(--hl-p)"></i>Pink</button>
+    <button type="button" class="tool" data-hl="x">🧽 Erase</button>
+    <span class="sep"></span>
+    <button type="button" class="tool edit" id="sEditBtn">✏️ Edit text</button>
+    <button type="button" class="tool" id="sResetBtn" title="Get the original script back">↺</button>
+  </div>
+  <div class="dtip">Select words, then tap a colour. Turn on ✏️ to write your own notes in the text.</div>
+  <div class="stext" id="scriptText" spellcheck="false"></div>
+</aside>
+<button class="fab hidden" id="fab" type="button">📜 Script</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== SETTINGS ===================== */
+const CFG = {
+  homework: 'Speakout C1–C2 · 1D · Listening & Reading: Going the extra mile (Workbook)',
+  storage: 'hw-u1d-extra-mile-v1',
+  minWords: 100, minPhrases: 4,
+  audioFile: 'u1d-audio-1-10.mp3',
+  audioDrive: '1smiofJ8Ky4T3YRluryXwF5GGTUXtUgoN'
+};
+const HL = {y:'#fff0a3', g:'#c8efd4', p:'#f9cfdc'};
+const WHO = ["Ilsa","Brayden","Joanna"];
+
+/* ===================== DATA ===================== */
+const SCRIPT = `
+<p><b>Ilsa:</b> Yeah, so, a lot of the time when I was at school, I wasn't really into history as a subject, and I think that's mainly down to the way we were taught it. We read aloud long texts about what life was like during, say, the Tudor period, then we'd have to learn all these different important dates from history. I just couldn't really see the point of it all. But then I had this new teacher and he really loved the subject himself. And I think that passion for history just rubbed off on us as he was able to bring it to life. I remember, once, he told us to think about the very spot where we were sitting and consider all the people in the past who had walked over that same spot, how fascinating that was. I think that really inspired us on a personal level. After that, I started to find lessons really interesting. So, yeah, I think that was the best teacher I ever had.</p>
+<p><b>Brayden:</b> I had a French teacher when I was at secondary school, who I think was my favourite teacher. I learnt a lot with her. One of the reasons she was so good, I think, was that she encouraged risk-taking. So, if I made a mistake, rather than draw attention to that mistake, she'd praise me for making the effort. And she created this really sort of friendly, nurturing dynamic in the lessons, so that we felt secure and comfortable trying things out and not worrying too much about our errors. The other thing she did was help us to discover things for ourselves rather than just feed us answers. So instead of just lecturing us about a grammar point, she'd encourage us to work out the rules ourselves by looking at examples in context. She was great like that.</p>
+<p><b>Joanna:</b> I struggled a bit with maths at school. I was never very good at it because I just couldn't understand formulas and things like that. I think it was all a bit abstract for me. But I had this maths teacher who really helped me. She really went the extra mile by organising extra revision sessions after school when exams were approaching, and she'd painstakingly talk us through different concepts in a way which we could easily understand. Without those, I don't think I would have passed. Another way in which she went the extra mile was by creating these worksheets that were specifically designed to play to our strengths and interests. They were great worksheets and I suspect it took her ages to create them. They also allowed her to adjust her teaching style to suit us best. She really went above and beyond her basic role as a teacher, and I think I'll always be grateful to her for that.</p>`;
+
+const ARTICLE = `
+<p class="pn">Paragraph 1</p>
+<p>On the outskirts of Asunción, Paraguay's capital, sits the sprawling settlement of Cateura, home to around 250,000 families. The area is also home to the country's largest landfill site: a huge pile of rubbish discarded by the residents of the capital. There's no electricity or running water, and daily life is dominated by the overwhelming stench of the tip. For most people who live here, a meagre living is earned by searching the dump for recyclable material, which can then be sold for a few cents. When teacher, musician and environmental technician Favio Chávez visited the area as part of a state recycling project, he was shocked at the conditions these families were living in. Knowing the benefits that learning musical instruments can bring, he decided to start a project, teaching music to children in the area. But he had a problem: how to provide them with the musical instruments they needed. That's when he realised the answer lay all around them, in the rubbish. Enlisting the help of former carpenter Don Cola Gomez, they set about creating musical instruments from the material they found in the dump. Don has now made over 400 string instruments and 50 guitars, and, thanks to Favio's teaching skills, the children have formed what's become known as 'The Landfill Harmonic'. Using the instruments they've crafted, they regularly perform classical concerts and, for many, it has provided a new focus and opportunities.</p>
+<p class="pn">Paragraph 2</p>
+<p>When school principal Sherrie Gahn first arrived at Whitney Elementary School in Las Vegas, she was shocked at the conditions the children were living in outside school. Up to three-quarters of the children's families were living in motels and she even saw children eating packets of ketchup, because they were so hungry. That was when she made a deal with the parents: keep your children in school and I'll take care of everything else. She then set about launching a national campaign to raise funds by asking businesses and organisations across the country to donate money. She was so successful that one pop star even donated $100,000 in 2011, and then visited the school in 2013 and donated a further $150,000. Sherrie used the money to buy food and clothes for the children. She also paid for haircuts, dental treatment and, in some cases, even paid the families' rent. Children were given food packages to take home on a Friday to see the families through the weekend and she set up a 'clothes pantry' in one of the classrooms so that children could help themselves when they needed new clothes. The result was the establishment of a classroom dynamic where children could focus on the subjects at hand and not have to worry about what they were going to eat or wear. As a result, the students' scores in all subjects greatly improved.</p>`;
+
+const T1 = [
+  {q:"their ability to create a 'safe space' in lessons", a:1},
+  {q:"the amount of work they put into their job", a:2},
+  {q:"their own enthusiasm for the subject", a:0}
+];
+const T2 = [
+  {q:"Who says the teacher encouraged them to find answers for themselves?", a:1},
+  {q:"Who says they weren't interested in the subject before they had this teacher?", a:0},
+  {q:"Who says they found the subject difficult before they had this teacher?", a:2},
+  {q:"Who talks about how the teacher created their own materials?", a:2},
+  {q:"Who describes a situation in which the teacher made them think about things in a different way?", a:0},
+  {q:"Who describes how the teacher created a positive atmosphere in the lessons?", a:1}
+];
+const T3 = [
+  {m:"(an attitude or feeling) passed from the teacher to the students", h:"r_____ o__ o_ us", a:["rubbed off on","rubbed off on us","rub off on"]},
+  {m:"make a subject interesting and real", h:"b____ i_ t_ l___", a:["bring it to life","bring to life","brought it to life"]},
+  {m:"in a way that touched each of us as a person", h:"o_ a p_______ l____", a:["on a personal level","a personal level"]},
+  {m:"made students feel it's OK to try and fail", h:"e_________ r___-t_____", a:["encouraged risk-taking","encouraged risk taking","encourage risk-taking"]},
+  {m:"instead of making everybody notice", h:"r_____ t___ d___ a_______ t_", a:["rather than draw attention to","draw attention to"]},
+  {m:"give us the answers without making us think", h:"f___ us a______", a:["feed us answers","feed answers","feed us the answers"]},
+  {m:"find out how the grammar works on our own", h:"w___ o__ t__ r____ o________", a:["work out the rules ourselves","work out the rules"]},
+  {m:"did more than people expected (two answers)", h:"w___ t__ e____ m___", a:["went the extra mile","go the extra mile","went above and beyond","above and beyond"]},
+  {m:"very carefully, taking a lot of time and effort", h:"p____________", a:["painstakingly"]},
+  {m:"explain something to us step by step", h:"t___ us t_______", a:["talk us through","talk through","talked us through"]},
+  {m:"use the things we're good at", h:"p___ t_ o__ s________", a:["play to our strengths","play to strengths"]},
+  {m:"change her way of teaching", h:"a_____ h__ t_______ s____", a:["adjust her teaching style","adjust teaching style"]}
+];
+const T4 = [
+  {b:"<i>Joanna: “Without those, I don't think I would have passed.”</i><br>If it", h:"________ ___", a:["hadn't been for","had not been for"], after:"those revision sessions, I wouldn't have passed."},
+  {b:"If she", h:"(not organise)", a:["hadn't organised","had not organised","hadn't organized","had not organized"], after:"those sessions, Joanna", cls:""},
+  {b:"…Joanna", h:"(not pass)", a:["wouldn't have passed","would not have passed","wouldn't have passed the exam"], after:"her maths exam."},
+  {b:"<i>Brayden: “If I made a mistake, … she'd praise me.”</i> Here <b>she'd</b> = she", h:"_____", a:["would"], cls:"short", after:"praise me. It's a <b>past habit</b>, not a conditional: it happened again and again."},
+  {b:"If Ilsa's first history teacher", h:"(bring)", a:["had brought"], after:"the subject to life, she would have enjoyed it from the start."},
+  {b:"If all teachers", h:"(play)", a:["played"], after:"to their students' strengths, fewer students would struggle with maths. <span class=\"small\">(a general idea → 2nd)</span>"}
+];
+const T5 = [
+  {q:"Paragraph 1 (Favio Chávez, Paraguay)", a:2},
+  {q:"Paragraph 2 (Sherrie Gahn, Las Vegas)", a:1}
+];
+const HEADS = ["a  Developing skills the right way","b  The agreement","c  The sounds of hope"];
+const T6 = [
+  {q:"Cateura smells bad.", a:true, why:"“the overwhelming stench of the tip”"},
+  {q:"Favio Chávez knew how bad things were for residents of Cateura before he visited.", a:false, why:"He “was shocked at the conditions” when he visited."},
+  {q:"Chávez asked businesses across the country to donate musical instruments.", a:false, why:"They made the instruments from rubbish."},
+  {q:"Many children at Whitney Elementary School had a stable home life when Sherrie Gahn arrived.", a:false, why:"Up to three-quarters of the families lived in motels."},
+  {q:"Gahn asked local businesses to donate money.", a:false, why:"She asked businesses and organisations “across the country”, not local ones."},
+  {q:"Because of what Gahn did, the children became better students.", a:true, why:"“the students' scores in all subjects greatly improved”"}
+];
+const T7 = [
+  {m:"in the area at the edge of a city", h:"o_ t__ o________ o_", a:["on the outskirts of","the outskirts of","outskirts"]},
+  {m:"large and spread over a wide area (adj)", h:"s________", a:["sprawling"]},
+  {m:"a very strong, unpleasant smell (adj + noun)", h:"o__________ s_____", a:["overwhelming stench","the overwhelming stench","stench"]},
+  {m:"a very small amount of money to live on", h:"a m_____ l_____", a:["a meagre living","meagre living","a meager living"]},
+  {m:"getting someone to help you", h:"e________ t__ h___ o_", a:["enlisting the help of","enlist the help of"]},
+  {m:"started doing something with energy (two answers in the text)", h:"s__ a____", a:["set about","set about creating","set about launching"]},
+  {m:"collect money for a cause", h:"r____ f____", a:["raise funds","to raise funds"]},
+  {m:"help someone survive a difficult period", h:"s__ (the families) t_______", a:["see the families through","see through","see them through"]},
+  {m:"the things you are working on right now", h:"t__ s_______ a_ h___", a:["the subjects at hand","subjects at hand","at hand"]},
+  {m:"how far someone is ready to go (in the intro)", h:"t__ l______ t_ w____ t___ a__ w______ t_ g_", a:["the lengths to which they are willing to go","lengths to which they are willing to go","the lengths"]}
+];
+const T8 = [
+  {b:"My dad loves jazz, and I think it", h:"r_____ o__ o_", a:["rubbed off on"], after:"me: now I play the saxophone."},
+  {b:"Our guide was amazing: she could", h:"b____ any old building t_ l___", a:["bring any old building to life"], after:"."},
+  {b:"The bank manager", h:"t_____ m_ t_______", a:["talked me through"], after:"the contract line by line."},
+  {b:"A good manager knows how to", h:"p___ t_ the team's s________", a:["play to the team's strengths"], after:"."},
+  {b:"When the library was closed, the parents", h:"s__ a____ r______ f____", a:["set about raising funds"], after:"to reopen it."},
+  {b:"We live", h:"o_ t__ o________ o_", a:["on the outskirts of"], after:"Kyiv, so it takes an hour to get to the centre."},
+  {b:"Don't just", h:"f___ them the a______", a:["feed them the answers"], after:"– let them work it out."},
+  {b:"The hotel staff really", h:"w___ t__ e____ m___", a:["went the extra mile"], after:": they even found a vet for our cat at midnight."},
+  {b:"She", h:"p____________", a:["painstakingly"], after:"checked every single comma in the report."}
+];
+const PH_RX = [
+  ["go the extra mile", /\b(go|goes|went|gone|going)\s+the\s+extra\s+mile\b/i],
+  ["above and beyond", /\babove\s+and\s+beyond\b/i],
+  ["rub off on", /\brub(s|bed|bing)?\s+off\s+on\b/i],
+  ["bring … to life", /\bbr(ing|ings|ought|inging)\s+(\w+\s+){0,3}to\s+life\b/i],
+  ["on a personal level", /\bon\s+a\s+personal\s+level\b/i],
+  ["encourage risk-taking", /\brisk[\s-]taking\b/i],
+  ["feed … answers", /\bfe(e)?d\s+(\w+\s+){0,2}answers\b/i],
+  ["work out … ourselves", /\bwork(ed|ing)?\s+(\w+\s+){0,3}out\b|\bwork(ed|ing)?\s+out\b/i],
+  ["painstakingly", /\bpainstaking(ly)?\b/i],
+  ["talk … through", /\btalk(s|ed|ing)?\s+(\w+\s+){0,3}through\b/i],
+  ["play to … strengths", /\bplay(s|ed|ing)?\s+to\s+(\w+\s+){0,2}strengths\b/i],
+  ["adjust … teaching style", /\badjust(s|ed|ing)?\s+(\w+\s+){0,2}(teaching\s+)?style\b/i],
+  ["nurturing", /\bnurturing\b/i],
+  ["enlist the help of", /\benlist(s|ed|ing)?\s+the\s+help\b/i],
+  ["set about", /\bset(s|ting)?\s+about\b/i],
+  ["raise funds", /\brais(e|es|ed|ing)\s+(funds|money)\b/i],
+  ["see … through", /\bs(ee|aw|een|eeing)\s+(\w+\s+){1,3}through\b/i],
+  ["the lengths … go", /\blengths\b/i],
+  ["fulfil my potential", /\bfulfil+(led|s|ing)?\s+(my|your|our|his|her|their)\s+potential\b/i],
+  ["find my own path", /\bf(ind|ound|inding)\s+(my|your|our|his|her|their)\s+own\s+path\b/i],
+  ["What I remember most is…", /\bwhat\s+i\s+(remember|loved|liked|appreciated|admired)\b/i]
+];
+const COND_RX = /\bif\s+it\s+(hadn['’]?t|had\s+not)\s+been\s+for\b|\bif\s+you\s+(hadn['’]?t|had\s+not)\b[^.!?]*\bwould(n['’]?t)?\s+(not\s+)?have\b|\bif\s+you\s+had\b[^.!?]*\bwould(n['’]?t)?\s+(not\s+)?have\b/i;
+
+/* ===================== HELPERS ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[–—]/g," ").replace(/[.,!?;:"()…]/g,"").replace(/\s+/g," ").trim();
+function fb(id,cls,msg){ const f=$(id); f.className="feedback "+cls; f.innerHTML=msg; }
+let toastT; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),2600); }
+
+/* ===================== STATE ===================== */
+const scores = {};   // read by hw-report.js
+const S = {name:"", r:{}, sent:false};
+function save(){ try{ localStorage.setItem(CFG.storage, JSON.stringify({name:S.name, essay:$("essay").value, script:$("scriptText").innerHTML, article:$("articleText").innerHTML, unlocked:S.unlocked})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(CFG.storage)||"null"); }catch(e){ return null; } }
+function first(id, s, max, wrong){
+  if(!scores[id]){ scores[id]={s,max}; S.r[id]={score:s,total:max,wrong}; if(window.HWR) HWR.snap(id); }
+}
+
+/* ===================== ROAD ===================== */
+const STEPS = ["Listen","Script","Read","Use it","Write","Send"];
+function stageNow(){
+  if(S.sent) return 6;
+  if(!(scores.ex1&&scores.ex2)) return 0;
+  if(!(scores.ex3&&scores.ex4)) return 1;
+  if(!(scores.ex5&&scores.ex6&&scores.ex7)) return 2;
+  if(!scores.ex8) return 3;
+  if(wordCount()<CFG.minWords) return 4;
+  return 5;
+}
+function renderRoad(){
+  const r=$("road"); r.classList.remove("hidden"); const cur=stageNow();
+  r.innerHTML = STEPS.map((t,i)=>`<div class="step ${i<cur?"done":i===cur?"active":"locked"}"><b>${i<cur?"✓":i+1}</b>${t}</div>`).join("");
+}
+
+/* ===================== AUDIO ===================== */
+function renderAudio(){
+  $("audioBox").innerHTML=`<audio controls preload="metadata" src="${esc(CFG.audioFile)}"></audio>` +
+    (CFG.audioDrive?`<a href="https://drive.google.com/file/d/${esc(CFG.audioDrive)}/view" target="_blank" rel="noopener">Audio not playing? Open it here</a>`:"");
+}
+
+/* ===================== CHOICE TASKS ===================== */
+function choiceTask(listId, data, opts, btn, fbId, exId, okMsg, isTF){
+  $(listId).innerHTML = data.map((it,i)=>`<li><span class="q"><span class="n">${i+1}</span>${esc(it.q)}</span><div class="opts row-opts" data-i="${i}">${opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why small hidden" id="${listId}w${i}"></div></li>`).join("");
+  $(listId).querySelectorAll(".opts").forEach(g=>g.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ g.querySelectorAll(".opt").forEach(x=>x.classList.remove("on","ok","bad")); b.classList.add("on"); }));
+  let tries=0;
+  $(btn).onclick=()=>{
+    const G=[...$(listId).querySelectorAll(".opts")];
+    if(G.some(g=>!g.querySelector(".on"))){ fb(fbId,"bad","Choose an answer in every line first."); return; }
+    tries++; let sc=0; const wrong=[];
+    G.forEach((g,i)=>{
+      const b=g.querySelector(".on"), j=+b.dataset.j, right=isTF?(data[i].a?0:1):data[i].a, ok=j===right;
+      if(ok) sc++; else wrong.push(`${i+1}. ${opts[j]} (✓ ${opts[right]})`);
+      b.classList.remove("on"); b.classList.add(ok?"ok":"bad"); if(!ok) b.classList.add("on");
+      const w=$(listId+"w"+i); if(data[i].why && (ok||tries>=2)){ w.innerHTML="📌 "+esc(data[i].why); w.classList.remove("hidden"); }
+    });
+    first(exId,sc,G.length,wrong);
+    fb(fbId, sc===G.length?"ok":"bad", `${sc} / ${G.length}. ${sc===G.length?okMsg:"Red = wrong. Try again (your first score is saved)."}`);
+    after();
+  };
+}
+
+/* ===================== GAP TASKS ===================== */
+function gapTask(listId, data, btn, fbId, exId, label){
+  $(listId).innerHTML = data.map((it,i)=>{
+    const lead = it.m ? `<i>${esc(it.m)}</i> → ` : (it.b ? it.b+" " : "");
+    return `<li><span class="n">${i+1}</span>${lead}<input type="text" class="gapin ${it.cls||""}" data-i="${i}" placeholder="${esc(it.h||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${it.after||""}<span class="key" id="${listId}k${i}"></span></li>`;
+  }).join("");
+  const ins=[...$(listId).querySelectorAll(".gapin")];
+  ins.forEach(inp=>inp.addEventListener("input",()=>{ inp.classList.remove("ok","bad"); $(listId+"k"+inp.dataset.i).textContent=""; }));
+  let tries=0;
+  $(btn).onclick=()=>{
+    if(ins.some(x=>!x.value.trim())){ fb(fbId,"bad","Fill every gap first."); return; }
+    tries++; let sc=0; const wrong=[];
+    ins.forEach((inp,i)=>{
+      const ok=data[i].a.some(a=>norm(a)===norm(inp.value));
+      if(ok) sc++; else wrong.push(`${i+1}. ${inp.value.trim()} (✓ ${data[i].a[0]})`);
+      inp.classList.add(ok?"ok":"bad");
+      $(listId+"k"+i).textContent = (!ok && tries>=2) ? "→ "+data[i].a[0] : "";
+    });
+    first(exId,sc,ins.length,wrong);
+    fb(fbId, sc===ins.length?"ok":"bad", `${sc} / ${ins.length}. ${sc===ins.length?"Perfect!":(tries>=2?"The answers are shown in green: copy them in and remember them!":"Red = not quite. "+label+" Try again (your first score is saved).")}`);
+    after();
+  };
+}
+
+/* ===================== INTERACTIVE TEXTS (script + article) ===================== */
+const TEXTS = {};   // id -> {el, original}
+let savedRange=null, savedIn=null;
+function setupText(textId, toolsId, editId, resetId, original, savedHtml){
+  const el=$(textId); el.innerHTML = savedHtml || original; TEXTS[textId]={el, original};
+  $(toolsId).querySelectorAll("[data-hl]").forEach(b=>{
+    b.addEventListener("pointerdown",e=>e.preventDefault());
+    b.addEventListener("mousedown",e=>e.preventDefault());
+    b.addEventListener("click",()=>paint(textId, b.dataset.hl));
+  });
+  $(editId).addEventListener("pointerdown",e=>e.preventDefault());
+  $(editId).onclick=()=>{
+    const on=el.getAttribute("contenteditable")!=="true";
+    el.setAttribute("contenteditable", on?"true":"false"); $(editId).classList.toggle("on",on);
+    toast(on?"Edit mode on: type your notes right in the text.":"Edit mode off.");
+    if(on) el.focus();
+  };
+  $(resetId).onclick=()=>{ if(confirm("Remove all your highlights and notes and get the original text back?")){ el.innerHTML=original; save(); } };
+  el.addEventListener("input",()=>save());
+}
+document.addEventListener("selectionchange",()=>{
+  const s=getSelection(); if(!s.rangeCount || s.isCollapsed) return;
+  for(const id in TEXTS){ if(TEXTS[id].el.contains(s.anchorNode)){ savedRange=s.getRangeAt(0).cloneRange(); savedIn=id; } }
+});
+function paint(textId, c){
+  const el=TEXTS[textId].el, s=getSelection();
+  if(savedRange && savedIn===textId){ s.removeAllRanges(); s.addRange(savedRange); }
+  if(!s.rangeCount || s.isCollapsed || !el.contains(s.anchorNode)){ toast("First select some words in the text."); return; }
+  const wasEdit=el.getAttribute("contenteditable")==="true";
+  el.setAttribute("contenteditable","true");
+  try{
+    document.execCommand("styleWithCSS",false,true);
+    const col = c==="x" ? "transparent" : HL[c];
+    if(!document.execCommand("hiliteColor",false,col)) document.execCommand("backColor",false,col);
+  }catch(e){}
+  if(!wasEdit) el.setAttribute("contenteditable","false");
+  s.removeAllRanges(); savedRange=null; save();
+}
+function highlights(textId){
+  const out={y:[],g:[],p:[]}, tgt={y:[255,240,163], g:[200,239,212], p:[249,207,220]};
+  const probe=document.createElement("div"); document.body.appendChild(probe);
+  $(textId).querySelectorAll("[style]").forEach(el=>{
+    const bg=el.style.backgroundColor; if(!bg||bg==="transparent") return;
+    probe.style.color=bg; const m=getComputedStyle(probe).color.match(/\d+/g); if(!m) return;
+    const rgb=m.slice(0,3).map(Number); if(m.length>3 && +m[3]===0) return;
+    let best=null,bd=1e9; for(const k in tgt){ const d=tgt[k].reduce((s,v,i)=>s+Math.abs(v-rgb[i]),0); if(d<bd){bd=d;best=k;} }
+    const t=el.textContent.replace(/\s+/g," ").trim(); if(t && bd<60) out[best].push(t);
+  });
+  probe.remove();
+  for(const k in out) out[k]=[...new Set(out[k])];
+  return out;
+}
+function openDrawer(glow){
+  $("drawer").classList.add("open"); document.body.classList.add("script-open");
+  if(glow){ $("drawer").classList.remove("glow"); void $("drawer").offsetWidth; $("drawer").classList.add("glow"); }
+}
+function closeDrawer(){ $("drawer").classList.remove("open"); document.body.classList.remove("script-open"); }
+
+/* ===================== UNLOCK ===================== */
+let scriptReady=false;
+function unlockScript(auto){
+  $("gate").classList.add("hidden"); $("scriptPart").classList.remove("hidden"); $("fab").classList.remove("hidden");
+  if(!scriptReady){ scriptReady=true; initScriptTasks(); }
+  if(!S.unlocked){ S.unlocked=true; save(); }
+  if(auto){ openDrawer(true); toast("📜 The script is open! Highlight phrases and add notes."); setTimeout(()=>$("ex3").scrollIntoView({behavior:"smooth"}),300); }
+}
+function initListen(){
+  choiceTask("t1List", T1, WHO, "t1Check", "t1Fb", "ex1", "Perfect!");
+  choiceTask("t2List", T2, WHO, "t2Check", "t2Fb", "ex2", "Excellent! Your ears are ready for the script.");
+}
+function initScriptTasks(){
+  gapTask("t3List", T3, "t3Check", "t3Fb", "ex3", "Look in the script again – type the words exactly as they are.");
+  gapTask("t4List", T4, "t4Check", "t4Fb", "ex4", "Past situation → had + V3 / would have + V3.");
+  $("t4Check").addEventListener("click",()=>{ if(scores.ex4 && !S.toRead){ S.toRead=true; setTimeout(()=>{ closeDrawer(); $("articleCard").scrollIntoView({behavior:"smooth"}); toast("📖 Now the article: you can highlight and edit it too."); },900); } });
+  choiceTask("t5List", T5, HEADS, "t5Check", "t5Fb", "ex5", "Yes! Heading a is the extra one.");
+  choiceTask("t6List", T6, ["True","False"], "t6Check", "t6Fb", "ex6", "Brilliant reading!", true);
+  gapTask("t7List", T7, "t7Check", "t7Fb", "ex7", "Look in the article again.");
+  gapTask("t8List", T8, "t8Check", "t8Fb", "ex8", "Check the form: tense? pronoun? -ing?");
+  $("phChips").innerHTML = PH_RX.map(([n])=>`<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join("");
+  $("essay").addEventListener("input",()=>{ track(); save(); });
+  track();
+  $("submitBtn").onclick=submit;
+}
+function wordCount(){ const t=($("essay")?$("essay").value:"").trim(); return t?t.split(/\s+/).length:0; }
+function usedPh(){ const t=$("essay").value; return PH_RX.filter(([,rx])=>rx.test(t)).map(([n])=>n); }
+function hasCond(){ return COND_RX.test($("essay").value); }
+function track(){
+  const u=usedPh(); $("wc").textContent=wordCount(); $("phc").textContent=u.length; $("cond").textContent=hasCond()?"✓":"✗";
+  $("phChips").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",u.includes(c.dataset.n)));
+  after();
+}
+const REQ=["ex1","ex2","ex3","ex4","ex5","ex6","ex7","ex8"];
+function after(){
+  if(scores.ex1&&scores.ex2 && $("scriptPart").classList.contains("hidden")) unlockScript(true);
+  if(scriptReady){
+    const missing=REQ.filter(k=>!scores[k]).map(k=>"Task "+k.slice(2));
+    const okW=wordCount()>=CFG.minWords, okP=usedPh().length>=CFG.minPhrases, okC=hasCond();
+    const ready=!missing.length && okW && okP && okC && !S.sent;
+    $("submitBtn").disabled=!ready;
+    $("submitHint").textContent = S.sent ? "Sent." : ready ? "Ready when you are." :
+      (missing.length?"Check "+missing.join(", ")+" first. ":"") + (okW?"":`Task 9: write at least ${CFG.minWords} words (now ${wordCount()}). `) + (okP?"":`Use at least ${CFG.minPhrases} phrases from today. `) + (okC?"":"Add one sentence with If it hadn't been for… or If you hadn't…, I wouldn't have…");
+  }
+  renderRoad();
+}
+
+/* ===================== SUBMIT ===================== */
+function submit(){
+  let score=0,max=0; REQ.forEach(k=>{score+=scores[k].s; max+=scores[k].max;});
+  const pct=Math.round(score/max*100), essay=$("essay").value.trim(), ph=usedPh(), hs=highlights("scriptText"), ha=highlights("articleText");
+  S.sent=true; after();
+  $("results").classList.remove("hidden"); $("bigScore").textContent=pct+"%";
+  const names={ex1:"Who gives the reasons?",ex2:"Who says it?",ex3:"Phrase hunt (script)",ex4:"Grammar in the script",ex5:"Headings",ex6:"True or false",ex7:"Phrase hunt (article)",ex8:"Use the phrases"};
+  $("sumTable").innerHTML = REQ.map(k=>`<tr><td>Task ${k.slice(2)} · ${names[k]}</td><td>${scores[k].s} / ${scores[k].max}</td></tr>`).join("") +
+    `<tr><td>Task 9 · Thank-you message</td><td>${wordCount()} words · ${ph.length} phrases</td></tr>` +
+    `<tr><td>Highlights: script / article</td><td>${hs.y.length+hs.g.length+hs.p.length} / ${ha.y.length+ha.g.length+ha.p.length}</td></tr>`;
+  $("submitBtn").textContent="Sent"; $("results").scrollIntoView({behavior:"smooth"});
+  const breakdown = REQ.map(k=>`Ex${k.slice(2)} ${scores[k].s}/${scores[k].max}`).join(" · ") + ` · Ex9 ${wordCount()} words, ${ph.length} phrases`;
+  const mistakes = REQ.filter(k=>S.r[k]&&S.r[k].wrong.length).map(k=>`Ex${k.slice(2)}: ${S.r[k].wrong.join("; ")}`).join("\n");
+  const list = o => `Yellow: ${o.y.join(" | ")||"—"}\nGreen: ${o.g.join(" | ")||"—"}\nPink: ${o.p.join(" | ")||"—"}`;
+  const open = `Ex9 (thank-you message):\n${essay}\n\nPhrases from today used: ${ph.join(", ")||"—"}\n\nHighlighted in the script:\n${list(hs)}\n\nHighlighted in the article:\n${list(ha)}` + (mistakes?`\n\nMistakes (first try):\n${mistakes}`:"");
+  $("sendStatus").textContent="Sending to your teacher…";
+  const p = window.HWR ? HWR.send({homework:CFG.homework, student:S.name, score, max, breakdown, open}) : Promise.reject();
+  p.then(()=>{ $("sendStatus").textContent="✓ Sent to your teacher. Well done!"; })
+   .catch(()=>{ S.sent=false; after(); $("submitBtn").textContent="Finish & send to my teacher"; $("sendStatus").textContent="Couldn't send. Check your internet and try again, or take a screenshot of this page."; });
+}
+
+/* ===================== START ===================== */
+const saved=load(), qs=new URLSearchParams(location.search), urlName=qs.get("s")||qs.get("student");
+if(saved){ S.name=saved.name||""; if(saved.essay) $("essay").value=saved.essay; }
+if(urlName) S.name=urlName;
+$("studentName").value=S.name;
+renderAudio();
+setupText("scriptText","sTools","sEditBtn","sResetBtn",SCRIPT, saved&&saved.script);
+setupText("articleText","aTools","aEditBtn","aResetBtn",ARTICLE, saved&&saved.article);
+$("closeDrawer").onclick=closeDrawer;
+$("fab").onclick=()=> $("drawer").classList.contains("open") ? closeDrawer() : openDrawer();
+function begin(){
+  $("nameCard").classList.add("hidden"); $("main").classList.remove("hidden");
+  initListen();
+  if(saved&&saved.unlocked){ S.unlocked=true; unlockScript(false); }
+  after();
+}
+$("startBtn").onclick=()=>{ const v=$("studentName").value.trim(); if(!v){ $("studentName").focus(); return; } S.name=v; save(); begin(); };
+$("studentName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("startBtn").click(); });
+if(S.name) begin();
+</script>
+<script src="assets/back-home.js"></script>
+</body>
+</html>
